@@ -2,33 +2,34 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 interface StaggerListProps {
   children: React.ReactNode;
   className?: string;
   stagger?: number;
-  once?: boolean;
 }
 
 export function StaggerList({
   children,
   className,
-  stagger = 0.08,
-  once = true,
+  stagger = 0.05,
 }: StaggerListProps) {
+  const reduced = useReducedMotion();
+
+  if (reduced) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       className={className}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once, margin: "-60px" }}
+      viewport={{ once: true, margin: "-40px" }}
       variants={{
         hidden: {},
-        visible: {
-          transition: {
-            staggerChildren: stagger,
-          },
-        },
+        visible: { transition: { staggerChildren: stagger } },
       }}
     >
       {children}
@@ -43,18 +44,21 @@ export function StaggerItem({
   children: React.ReactNode;
   className?: string;
 }) {
+  const reduced = useReducedMotion();
+
+  if (reduced) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       className={className}
       variants={{
-        hidden: { opacity: 0, y: 16 },
+        hidden: { opacity: 0, y: 10 },
         visible: {
           opacity: 1,
           y: 0,
-          transition: {
-            duration: 0.5,
-            ease: [0.25, 0.1, 0.25, 1],
-          },
+          transition: { duration: 0.36, ease: [0.22, 1, 0.36, 1] },
         },
       }}
     >

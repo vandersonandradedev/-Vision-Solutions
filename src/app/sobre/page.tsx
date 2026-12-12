@@ -1,78 +1,75 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { principles } from "@/data/principles";
+import { saasProducts } from "@/data/saas-products";
 
 export const metadata: Metadata = {
-  title: "Empresa",
-  description: "Quem é a Vision Solutions e como a empresa pensa engenharia de software.",
+  title: "Sobre",
+  description:
+    "Quem é a Vision Solutions, como projetamos software em São Luís (MA) e os princípios por trás dos nossos seis produtos.",
 };
 
 export default function SobrePage() {
   return (
-    <div className="bg-[#08090D] min-h-screen text-white selection:bg-primary/30 selection:text-white">
+    <div className="min-h-screen bg-[#0A0A0B] text-[#EDEDEF]">
       <PageHeader
-        eyebrow="Sobre a Vision"
-        title="Uma software house que constrói sua própria engenharia."
-        description="Desenvolvemos SaaS verticais e sistemas sob medida para operações que já superaram planilhas e não cabem em softwares genéricos de mercado."
+        code="04"
+        eyebrow="Sobre a Vision Solutions"
+        title="Software house e estúdio de produtos construído na prática."
+        description="Sediada em São Luís (MA), a Vision Solutions projeta SaaS verticais próprios e sistemas corporativos sob medida para operações que superaram planilhas e pacotes genéricos."
       />
 
-      {/* Editorial Manifesto Block */}
-      <section className="px-5 sm:px-6 py-14 sm:py-20 lg:py-28 border-b border-white/[0.07]">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-12 lg:gap-16 items-start">
-            <div className="lg:col-span-5 space-y-3 sm:space-y-4">
-              <span className="text-[11px] font-medium text-white/50 uppercase tracking-widest">
-                Nossa Filosofia
-              </span>
-              <h2 className="text-[clamp(1.7rem,3.5vw,2.5rem)] font-bold text-white tracking-tight leading-[1.15]">
-                O gargalo raramente é a equipe. É o sistema.
-              </h2>
-            </div>
-            <div className="lg:col-span-7 space-y-4 sm:space-y-6 text-[14px] sm:text-[16px] text-white/65 leading-relaxed">
-              <p>
-                A maioria das empresas não sofre por falta de dedicação operacional, mas pela ausência de um sistema que reflita as regras reais do seu negócio. Ferramentas genéricas forçam a empresa a se adaptar a elas — criando processos paralelos no WhatsApp, anotações em papel e planilhas de contingência.
-              </p>
-              <p>
-                É exatamente esse problema que eliminamos. Não vendemos pacotes prontos configurados para parecer sob medida: estudamos a operação real no detalhe e construímos o sistema em volta dela, garantindo fluidez, rastreabilidade e integridade de dados.
-              </p>
-            </div>
+      {/* Manifesto */}
+      <section className="py-16 sm:py-24 border-b border-white/[0.08]">
+        <div className="mx-auto max-w-editorial px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <div className="lg:col-span-5 space-y-3">
+            <span className="font-technical text-[11px] uppercase tracking-[0.14em] text-[#71717A]">
+              Posicionamento
+            </span>
+            <h2 className="text-[clamp(1.65rem,3vw,2.4rem)] font-semibold tracking-[-0.03em] text-[#EDEDEF] leading-[1.12]">
+              O gargalo raramente é a equipe. Quase sempre é a ferramenta.
+            </h2>
+          </div>
+
+          <div className="lg:col-span-7 space-y-5 text-[15.5px] text-[#A1A1AA] leading-[1.7]">
+            <p>
+              Quando um sistema genérico não acompanha a regra real de uma oficina, loja, clínica ou restaurante, a equipe cria controles paralelos em planilhas, papel e mensagens soltas no WhatsApp.
+            </p>
+            <p>
+              Construímos nossos seis produtos verticais — TorqueOS, MesaGo, Emittee, Retail-OS, BarberCRM e SynDent — observando esses fluxos de perto, modelando banco de dados, filas, emissão fiscal e atendimento em uma base única e rastreável.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Principles Bento Grid */}
-      <section className="px-5 sm:px-6 py-14 sm:py-20 lg:py-28">
-        <div className="max-w-7xl mx-auto space-y-10 sm:space-y-14">
-          <div className="space-y-2.5 sm:space-y-3">
-            <span className="text-[11px] font-medium text-white/50 uppercase tracking-widest">
-              Valores Inegociáveis
+      {/* Principles */}
+      <section className="py-16 sm:py-24 border-b border-white/[0.08] bg-[#0C0C0E]">
+        <div className="mx-auto max-w-editorial px-5 sm:px-8 space-y-10">
+          <div className="space-y-2.5 max-w-2xl">
+            <span className="font-technical text-[11px] uppercase tracking-[0.14em] text-[#71717A]">
+              Princípios de engenharia
             </span>
-            <h2 className="text-[clamp(1.7rem,3.5vw,2.5rem)] font-bold text-white tracking-tight leading-[1.15]">
-              Cinco princípios que guiam cada linha de código.
+            <h2 className="text-[clamp(1.65rem,3vw,2.4rem)] font-semibold tracking-[-0.03em] text-[#EDEDEF]">
+              Quatro compromissos em cada repositório.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-            {principles.map((principle, index) => (
+          <div className="border-t border-white/[0.08] divide-y divide-white/[0.08] border-b">
+            {principles.map((item) => (
               <div
-                key={principle.title}
-                className="rounded-2xl bg-[#14171F] border border-white/[0.08] hover:border-white/[0.16] p-5 sm:p-7 lg:p-8 space-y-3 sm:space-y-4 transition-all duration-300 shadow-xl"
+                key={item.code}
+                className="py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 items-baseline"
               >
-                <div className="flex items-center justify-between">
-                  <div className="w-8 h-8 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center text-xs font-mono font-bold text-primary-soft">
-                    {String(index + 1).padStart(2, "0")}
-                  </div>
-                  <div className="w-5 h-5 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
-                    <Check className="w-3 h-3 text-emerald-400" />
-                  </div>
+                <div className="lg:col-span-1 font-technical text-[12px] text-[#FF6A3D]">
+                  {item.code}
                 </div>
-                <h3 className="text-[16px] sm:text-[18px] font-bold text-white tracking-tight">
-                  {principle.title}
+                <h3 className="lg:col-span-4 text-[18px] font-medium text-[#EDEDEF]">
+                  {item.title}
                 </h3>
-                <p className="text-[13px] sm:text-[14px] text-white/55 leading-relaxed">
-                  {principle.description}
+                <p className="lg:col-span-7 text-[14.5px] text-[#A1A1AA] leading-relaxed">
+                  {item.description}
                 </p>
               </div>
             ))}
@@ -80,25 +77,46 @@ export default function SobrePage() {
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="px-5 sm:px-6 py-16 sm:py-24 lg:py-32 border-t border-white/[0.07] bg-[#0A0D13]">
-        <div className="max-w-4xl mx-auto text-center space-y-5 sm:space-y-6">
-          <h2 className="text-[clamp(1.7rem,3.5vw,2.6rem)] font-bold text-white tracking-tight leading-[1.15]">
-            Quer entender como podemos ajudar sua empresa?
-          </h2>
-          <p className="text-[14px] sm:text-[15px] text-white/60 leading-relaxed max-w-xl mx-auto">
-            Fale diretamente com os fundadores e arquitetos da Vision Solutions.
-          </p>
-          <div className="pt-2">
+      {/* Active Products Snapshot + CTA */}
+      <section className="py-16 sm:py-24">
+        <div className="mx-auto max-w-editorial px-5 sm:px-8 space-y-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="font-technical text-[11px] uppercase tracking-[0.14em] text-[#71717A]">
+                Ecossistema atual
+              </span>
+              <h2 className="text-[24px] font-semibold tracking-[-0.025em] text-[#EDEDEF]">
+                Produtos mantidos ativamente
+              </h2>
+            </div>
+
             <Link
               href="/contato"
-              className="group flex sm:inline-flex items-center justify-center gap-3 px-6 py-3 rounded-full bg-primary hover:bg-primary-dim text-white text-[13.5px] font-semibold tracking-[-0.01em] transition-all duration-300 shadow-md w-full sm:w-auto"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#EDEDEF] hover:bg-white text-[#0A0A0B] text-[13.5px] font-medium transition-colors self-start sm:self-auto"
             >
               <span>Entrar em contato</span>
-              <div className="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center group-hover:translate-x-0.5 transition-transform duration-200">
-                <ArrowUpRight className="w-3.5 h-3.5 text-white" />
-              </div>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.08] border border-white/[0.08] rounded-xl overflow-hidden">
+            {saasProducts.map((product) => (
+              <Link
+                key={product.slug}
+                href={`/produtos/${product.slug}`}
+                className="bg-[#111113] hover:bg-[#16161A] p-5 flex items-center justify-between gap-3 transition-colors"
+              >
+                <div>
+                  <div className="text-[15px] font-medium text-[#EDEDEF]">
+                    {product.name}
+                  </div>
+                  <div className="text-[12.5px] text-[#71717A]">{product.category}</div>
+                </div>
+                <span className="font-technical text-[11px] text-[#A1A1AA]">
+                  {product.status}
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

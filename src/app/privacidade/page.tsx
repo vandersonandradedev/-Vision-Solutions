@@ -1,76 +1,68 @@
 import type { Metadata } from "next";
-import { Shield, Lock, FileText, CheckCircle2 } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 
 export const metadata: Metadata = {
   title: "Política de Privacidade",
-  description: "Diretrizes de proteção de dados, privacidade e isolamento multi-tenant da Vision Solutions.",
+  description:
+    "Diretrizes de proteção de dados, privacidade e isolamento multi-tenant da Vision Solutions.",
 };
+
+const PRIVACY_ITEMS = [
+  {
+    code: "01",
+    title: "Coleta e minimização de dados",
+    body: "Os sistemas desenvolvidos pela Vision Solutions seguem o princípio de minimização previsto na LGPD (Lei nº 13.709/2018). Coletamos apenas dados necessários para o fluxo operacional contratado — como agendamentos, ordens de serviço, documentos fiscais e autenticação.",
+  },
+  {
+    code: "02",
+    title: "Isolamento multi-tenant",
+    body: "Em nossas plataformas SaaS multi-tenant, o isolamento lógico é garantido por chaves de organização (tenantId) e/ou Row Level Security (RLS) no PostgreSQL, impedindo que consultas ou requisições acessem registros de outras empresas.",
+  },
+  {
+    code: "03",
+    title: "Segurança em trânsito e repouso",
+    body: "Todo o tráfego ocorre sob HTTPS/TLS. Credenciais, tokens de integração e certificados digitais A1 utilizados em módulos fiscais são protegidos com criptografia em repouso (como AES-256-GCM) e variáveis de ambiente isoladas.",
+  },
+  {
+    code: "04",
+    title: "Direitos dos titulares",
+    body: "Titulares podem solicitar confirmação de tratamento, acesso, correção ou eliminação de dados pessoais diretamente pelo e-mail oficial informado na página de contato.",
+  },
+];
 
 export default function PrivacidadePage() {
   return (
-    <div className="min-h-screen bg-[#08090D] text-white">
+    <div className="min-h-screen bg-[#0A0A0B] text-[#EDEDEF]">
       <PageHeader
-        eyebrow="Segurança & Compliance"
+        eyebrow="Governança & LGPD"
         title="Política de Privacidade"
-        description="Diretrizes gerais de privacidade, governança e proteção de dados para produtos e ecossistemas Vision Solutions."
+        description="Diretrizes gerais de privacidade, isolamento de dados e segurança aplicadas aos produtos e sistemas da Vision Solutions."
       />
-      <section className="px-5 sm:px-6 py-10 sm:py-16">
-        <div className="mx-auto max-w-editorial space-y-6 sm:space-y-8">
-          
-          {/* Note Banner */}
-          <div className="rounded-xl border border-primary/20 bg-primary/[0.05] p-4 sm:p-5 flex items-start gap-3.5">
-            <Shield className="w-5 h-5 text-primary shrink-0 mt-0.5" />
-            <div className="text-[13px] text-white/70 leading-relaxed">
-              <strong className="text-white font-semibold">Isolamento Arquitetural:</strong> Esta política descreve o padrão de isolamento lógico e segurança física aplicado aos nossos SaaS verticais e sistemas sob medida. Cada contrato corporativo possui cláusulas de confidencialidade e SLA de conformidade com a LGPD.
-            </div>
+
+      <section className="py-12 sm:py-20">
+        <div className="mx-auto max-w-editorial px-5 sm:px-8 space-y-8">
+          <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-5 sm:p-6 text-[14px] text-[#A1A1AA] leading-relaxed">
+            <strong className="text-[#EDEDEF] font-medium">Isolamento arquitetural:</strong> esta página sintetiza os padrões aplicados aos nossos produtos próprios e projetos sob medida. Contratos corporativos específicos obedecem aos anexos de SLA e confidencialidade firmados entre as partes.
           </div>
 
-          {/* Main Card */}
-          <div className="rounded-2xl border border-white/[0.07] bg-[#14171F] p-5 sm:p-8 lg:p-10 space-y-6 sm:space-y-8 text-[14px] text-white/65 leading-relaxed shadow-xl">
-            
-            <div className="space-y-3 pb-6 border-b border-white/[0.06]">
-              <div className="flex items-center gap-2 text-white font-semibold text-[16px]">
-                <FileText className="w-4 h-4 text-primary" />
-                1. Coleta e Minimização de Dados
+          <div className="border-t border-white/[0.08] divide-y divide-white/[0.08] border-b">
+            {PRIVACY_ITEMS.map((item) => (
+              <div
+                key={item.code}
+                className="py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8"
+              >
+                <div className="lg:col-span-1 font-technical text-[12px] text-[#FF6A3D]">
+                  {item.code}
+                </div>
+                <h2 className="lg:col-span-4 text-[17px] font-medium text-[#EDEDEF]">
+                  {item.title}
+                </h2>
+                <p className="lg:col-span-7 text-[14.5px] text-[#A1A1AA] leading-relaxed">
+                  {item.body}
+                </p>
               </div>
-              <p>
-                Os sistemas desenvolvidos pela Vision Solutions seguem rigorosamente o princípio de minimização de dados da LGPD (Lei nº 13.709/2018). Coletamos exclusivamente informações essenciais para o fluxo transacional de cada operação contratada (como agendamentos, ordens de serviço, emissões fiscais e autenticação de usuários).
-              </p>
-            </div>
-
-            <div className="space-y-3 pb-6 border-b border-white/[0.06]">
-              <div className="flex items-center gap-2 text-white font-semibold text-[16px]">
-                <Lock className="w-4 h-4 text-emerald-400" />
-                2. Isolamento de Dados em Arquitetura Multi-Tenant
-              </div>
-              <p>
-                Em nossas plataformas SaaS, garantimos isolamento lógico estrito por organização contratante (tenant). Nenhuma requisição ou consulta SQL possui visibilidade sobre bancos ou esquemas de terceiros. Utilizamos chaves de isolamento injetadas na camada de persistência e validações rigorosas de autorização em todas as rotas de API.
-              </p>
-            </div>
-
-            <div className="space-y-3 pb-6 border-b border-white/[0.06]">
-              <div className="flex items-center gap-2 text-white font-semibold text-[16px]">
-                <Shield className="w-4 h-4 text-primary" />
-                3. Segurança em Trânsito e Repouso
-              </div>
-              <p>
-                Todo o tráfego externo e interno trafega sob HTTPS forçado com TLS 1.3 e cabeçalhos de segurança HSTS. Dados sensíveis, segredos de autenticação e tokens de integração com mensageria (ex.: Evolution WhatsApp API) são armazenados com criptografia em repouso e variáveis de ambiente isoladas.
-              </p>
-            </div>
-
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-white font-semibold text-[16px]">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                4. Direitos dos Titulares e Encarregado de Dados
-              </div>
-              <p>
-                Titulares de dados têm o direito de requisitar confirmação de tratamento, acesso, correção ou eliminação de seus dados pessoais. Solicitações podem ser encaminhadas diretamente ao nosso canal de compliance através do e-mail oficial disponibilizado na página de contato.
-              </p>
-            </div>
-
+            ))}
           </div>
-
         </div>
       </section>
     </div>

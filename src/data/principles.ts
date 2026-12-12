@@ -1,27 +1,32 @@
 export interface Principle {
+  code: string;
   title: string;
   description: string;
 }
 
 export const principles: Principle[] = [
   {
-    title: "Simplicidade Operacional",
-    description: "Software só é bom se reduzir a complexidade do dia a dia de quem usa, não aumentar.",
+    code: "01",
+    title: "Software parte da operação real",
+    description:
+      "Modelamos o sistema em volta de como a oficina, loja, clínica ou restaurante realmente funciona — não o contrário.",
   },
   {
-    title: "Rigor de Engenharia",
-    description: "Arquitetura pensada antes de código. Decisões técnicas justificadas, não improvisadas.",
+    code: "02",
+    title: "TypeScript estrito ponta a ponta",
+    description:
+      "Do schema relacional ao componente de tela, contratos tipados evitam regressões silenciosas em produção.",
   },
   {
-    title: "Foco no Negócio",
-    description: "Cada sistema é modelado a partir das regras reais da operação, não de um template genérico.",
+    code: "03",
+    title: "Isolamento de dados verificável",
+    description:
+      "Multi-tenancy com travas na camada de query, RLS no banco e testes automatizados contra vazamento entre clientes.",
   },
   {
-    title: "Evolução Contínua",
-    description: "Um sistema em produção continua sendo desenvolvido — a operação muda, o software acompanha.",
-  },
-  {
-    title: "Atendimento Direto",
-    description: "Contato direto com quem constrói o sistema, sem camadas de atendimento entre o problema e a solução.",
+    code: "04",
+    title: "Contato direto com quem constrói",
+    description:
+      "Sem camadas comerciais nem suporte genérico: quem analisa o problema é quem escreve e mantém o código.",
   },
 ];

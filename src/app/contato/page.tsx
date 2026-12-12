@@ -1,108 +1,108 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Mail, MessageSquare, MapPin, ArrowUpRight, Clock, ShieldCheck } from "lucide-react";
+import { Mail, MessageSquare, MapPin, ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { ContactForm } from "@/components/sections/contact-form";
 import { contact } from "@/data/contact";
 
 export const metadata: Metadata = {
   title: "Contato",
-  description: "Fale com a Vision Solutions sobre o sistema que sua operação precisa.",
+  description:
+    "Fale diretamente com a engenharia da Vision Solutions para demonstrações ou projetos sob medida.",
 };
 
 export default function ContatoPage() {
   return (
-    <div className="min-h-screen bg-[#08090D] text-white">
+    <div className="min-h-screen bg-[#0A0A0B] text-[#EDEDEF]">
       <PageHeader
+        code="05"
         eyebrow="Contato Direto"
-        title="Construir um sistema para sua operação."
-        description="Conte sobre o processo que hoje não cabe em planilhas ou softwares de prateleira. Você fala diretamente com arquitetos de software, sem intermediários comerciais."
+        title="Fale diretamente com quem constrói o sistema."
+        description="Sem intermediários comerciais: descreva a sua operação para avaliarmos qual produto atende melhor ou desenhar uma arquitetura sob medida."
       />
 
-      <section className="px-5 sm:px-6 py-10 sm:py-16">
-        <div className="mx-auto grid max-w-editorial grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12 items-start">
-          
-          {/* Main Form Area */}
+      <section className="py-12 sm:py-20">
+        <div className="mx-auto max-w-editorial px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-7">
-            <ContactForm />
+            <Suspense
+              fallback={
+                <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-8 text-[14px] text-[#71717A]">
+                  Carregando formulário...
+                </div>
+              }
+            >
+              <ContactForm />
+            </Suspense>
           </div>
 
-          {/* Right Column: Channel Cards & Assurances */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            {/* Direct Channels Box */}
-            <div className="rounded-2xl border border-white/[0.07] bg-[#14171F] p-6 sm:p-7 space-y-5 shadow-lg">
-              <h3 className="text-[14px] font-semibold tracking-[-0.01em] text-white/90">
-                Canais de Atendimento
-              </h3>
-              
+          <div className="lg:col-span-5 space-y-5">
+            <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-6 space-y-4">
+              <div className="font-technical text-[11px] uppercase tracking-[0.14em] text-[#71717A]">
+                Canais diretos
+              </div>
+
               <div className="space-y-3">
                 <a
                   href={`mailto:${contact.email}`}
-                  className="group flex items-center justify-between p-3.5 rounded-xl bg-[#0D1017] border border-white/[0.06] hover:border-white/[0.14] hover:bg-white/[0.03] transition-all duration-200"
+                  className="group flex items-center justify-between p-3.5 rounded-lg border border-white/[0.08] bg-[#0A0A0B] hover:border-white/[0.2] transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center shrink-0">
-                      <Mail className="w-4 h-4 text-primary" />
-                    </div>
+                    <Mail className="w-4 h-4 text-[#FF6A3D] shrink-0" aria-hidden="true" />
                     <div className="min-w-0">
-                      <div className="text-[11px] text-white/40 font-medium">E-mail corporativo</div>
-                      <div className="text-[13px] text-white/90 font-medium truncate group-hover:text-white">
+                      <div className="font-technical text-[10.5px] text-[#71717A]">
+                        E-mail
+                      </div>
+                      <div className="text-[13.5px] text-[#EDEDEF] truncate">
                         {contact.email}
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-white transition-colors shrink-0 ml-2" />
+                  <ArrowUpRight className="w-4 h-4 text-[#71717A] group-hover:text-[#EDEDEF] shrink-0" />
                 </a>
 
                 <a
                   href={contact.whatsapp}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between p-3.5 rounded-xl bg-[#0D1017] border border-white/[0.06] hover:border-emerald-500/30 hover:bg-emerald-500/[0.03] transition-all duration-200"
+                  className="group flex items-center justify-between p-3.5 rounded-lg border border-white/[0.08] bg-[#0A0A0B] hover:border-white/[0.2] transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center shrink-0">
-                      <MessageSquare className="w-4 h-4 text-emerald-400" />
-                    </div>
+                    <MessageSquare className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
                     <div className="min-w-0">
-                      <div className="text-[11px] text-white/40 font-medium">WhatsApp comercial</div>
-                      <div className="text-[13px] text-white/90 font-medium truncate group-hover:text-emerald-300">
-                        Conversar via WhatsApp
+                      <div className="font-technical text-[10.5px] text-[#71717A]">
+                        WhatsApp
+                      </div>
+                      <div className="text-[13.5px] text-[#EDEDEF] truncate">
+                        {contact.phone}
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-emerald-300 transition-colors shrink-0 ml-2" />
+                  <ArrowUpRight className="w-4 h-4 text-[#71717A] group-hover:text-[#EDEDEF] shrink-0" />
                 </a>
 
-                <div className="flex items-center gap-3 p-3.5 rounded-xl bg-[#0D1017] border border-white/[0.06]">
-                  <div className="w-9 h-9 rounded-lg bg-white/[0.04] border border-white/[0.08] flex items-center justify-center shrink-0">
-                    <MapPin className="w-4 h-4 text-white/50" />
-                  </div>
+                <div className="flex items-center gap-3 p-3.5 rounded-lg border border-white/[0.08] bg-[#0A0A0B]">
+                  <MapPin className="w-4 h-4 text-[#A1A1AA] shrink-0" aria-hidden="true" />
                   <div>
-                    <div className="text-[11px] text-white/40 font-medium">Sede e Operação</div>
-                    <div className="text-[13px] text-white/80">{contact.location}</div>
+                    <div className="font-technical text-[10.5px] text-[#71717A]">
+                      Base
+                    </div>
+                    <div className="text-[13.5px] text-[#EDEDEF]">
+                      {contact.location}
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Response SLA Assurance */}
-            <div className="rounded-2xl border border-white/[0.07] bg-[#14171F] p-6 space-y-4 shadow-lg">
-              <div className="flex items-center gap-2.5 text-[13px] font-semibold text-white/90">
-                <Clock className="w-4 h-4 text-primary" />
-                Compromisso de Resposta
+            <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-6 space-y-2">
+              <div className="font-technical text-[11px] uppercase tracking-[0.14em] text-[#71717A]">
+                Atendimento de engenharia
               </div>
-              <p className="text-[13px] text-white/55 leading-relaxed">
-                Analisamos cada solicitação sob a ótica de engenharia. Apresentamos viabilidade técnica, proposta de arquitetura de dados e cronograma estimado.
+              <p className="text-[13.5px] text-[#A1A1AA] leading-relaxed">
+                Cada conversa começa entendendo o fluxo atual da sua empresa, integrações necessárias (SEFAZ, WhatsApp, pagamentos) e aderência aos nossos produtos verticais.
               </p>
-              <div className="pt-2 border-t border-white/[0.06] flex items-center gap-2 text-[12px] text-white/40">
-                <ShieldCheck className="w-3.5 h-3.5 text-primary" />
-                Acordo de Confidencialidade (NDA) disponível sob demanda.
-              </div>
             </div>
-
           </div>
-
         </div>
       </section>
     </div>

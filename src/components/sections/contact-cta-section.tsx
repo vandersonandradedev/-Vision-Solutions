@@ -1,33 +1,44 @@
-"use client";
-
-import { motion } from "framer-motion";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { contact } from "@/data/contact";
 
 export function ContactCtaSection() {
   return (
-    <section id="contato" className="px-5 py-24 sm:px-6 xl:px-0">
-      <motion.div
-        initial={{ opacity: 0, y: 12 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-        className="mx-auto flex max-w-editorial flex-col items-start justify-between gap-8 rounded-md border border-line-strong bg-surface px-8 py-14 sm:flex-row sm:items-center"
-      >
-        <h2 className="max-w-md text-display-2 font-semibold text-ink">
-          Vamos construir o sistema que sua operação precisa.
-        </h2>
-        <a
-          href="/contato"
-          className="group inline-flex shrink-0 items-center gap-2 rounded bg-primary px-5 py-3 text-[14px] font-medium text-white transition-colors duration-300 ease-system hover:bg-primary-dim"
-        >
-          Construir um sistema
-          <ArrowUpRight
-            size={15}
-            strokeWidth={2}
-            className="transition-transform duration-300 ease-system group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-          />
-        </a>
-      </motion.div>
+    <section className="py-20 sm:py-24 bg-[#0A0A0B]">
+      <div className="mx-auto max-w-editorial px-5 sm:px-8">
+        <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-6 sm:p-10 lg:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="lg:col-span-8 space-y-3">
+            <div className="font-technical text-[11px] uppercase tracking-[0.14em] text-[#71717A]">
+              Contato técnico direto
+            </div>
+            <h2 className="text-[clamp(1.6rem,3vw,2.4rem)] font-semibold tracking-[-0.03em] text-[#EDEDEF] leading-[1.1]">
+              Sua operação precisa de um dos sistemas ou de arquitetura sob medida?
+            </h2>
+            <p className="text-[14.5px] text-[#A1A1AA] max-w-2xl leading-relaxed">
+              Você conversa diretamente com quem projeta o banco de dados, escreve a API e acompanha o deploy em produção.
+            </p>
+          </div>
+
+          <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end">
+            <Link
+              href="/contato"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#EDEDEF] hover:bg-white text-[#0A0A0B] text-[13.5px] font-medium transition-colors w-full sm:w-auto lg:w-full"
+            >
+              <span>Iniciar conversa técnica</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+            <a
+              href={contact.whatsapp}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md border border-white/[0.12] hover:border-white/[0.25] text-[#EDEDEF] text-[13.5px] font-medium transition-colors w-full sm:w-auto lg:w-full"
+            >
+              <span>Chamar no WhatsApp</span>
+              <ArrowUpRight className="w-4 h-4 text-[#A1A1AA]" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

@@ -1,59 +1,40 @@
 "use client";
 
 import React from "react";
-import { motion, type Variants } from "framer-motion";
+import { motion } from "framer-motion";
+import { useReducedMotion } from "@/lib/use-reduced-motion";
 
 interface FadeInProps {
   children: React.ReactNode;
   className?: string;
   delay?: number;
   duration?: number;
-  direction?: "up" | "down" | "left" | "right" | "none";
-  distance?: number;
-  once?: boolean;
+  y?: number;
 }
-
-const getVariants = (
-  direction: FadeInProps["direction"],
-  distance: number
-): Variants => {
-  const axis =
-    direction === "left" || direction === "right" ? "x" : "y";
-  const sign =
-    direction === "down" || direction === "right" ? -1 : 1;
-
-  return {
-    hidden: {
-      opacity: 0,
-      ...(direction !== "none" && { [axis]: sign * distance }),
-    },
-    visible: {
-      opacity: 1,
-      ...(direction !== "none" && { [axis]: 0 }),
-    },
-  };
-};
 
 export function FadeIn({
   children,
   className,
   delay = 0,
-  duration = 0.6,
-  direction = "up",
-  distance = 24,
-  once = true,
+  duration = 0.42,
+  y = 12,
 }: FadeInProps) {
+  const reduced = useReducedMotion();
+
+  if (reduced) {
+    return <div className={className}>{children}</div>;
+  }
+
   return (
     <motion.div
       className={className}
-      variants={getVariants(direction, distance)}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once, margin: "-80px" }}
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
       transition={{
         duration,
         delay,
-        ease: [0.25, 0.1, 0.25, 1],
+        ease: [0.22, 1, 0.36, 1],
       }}
     >
       {children}

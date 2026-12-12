@@ -1,99 +1,60 @@
-"use client";
-
-import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
-import { TorqueOsPanel } from "./torqueos-panel";
-
-// The renderer touches window/canvas — must never run during SSR.
-const GlobalScene = dynamic(
-  () => import("@/components/3d/GlobalScene").then((mod) => mod.GlobalScene),
-  { ssr: false }
-);
-
-const contentVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.08,
-      delayChildren: 0.08,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 12 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { saasProducts } from "@/data/saas-products";
+import { ProductVisual } from "@/components/products/product-visual";
 
 export function HeroSection() {
+  const featuredProduct = saasProducts[0];
+
   return (
-    <section className="relative overflow-hidden border-b border-line bg-base">
-      <div className="mx-auto grid max-w-editorial grid-cols-1 items-center gap-14 px-5 pb-16 pt-28 sm:px-6 lg:grid-cols-12 lg:gap-8 lg:pb-24 lg:pt-36 xl:px-0">
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={contentVariants}
-          className="relative z-10 col-span-1 lg:col-span-6"
-        >
-          <motion.span
-            variants={itemVariants}
-            className="font-technical text-micro uppercase tracking-wide text-ink-faint"
-          >
-            Software House &amp; SaaS Studio
-          </motion.span>
+    <section className="relative bg-[#0A0A0B] overflow-hidden pt-12 pb-16 sm:pt-20 sm:pb-24">
+      <div
+        className="pointer-events-none absolute inset-x-0 top-0 h-[520px] bg-hairline-grid opacity-60 [mask-image:linear-gradient(to_bottom,black_20%,transparent_100%)]"
+        aria-hidden="true"
+      />
 
-          <motion.h1
-            variants={itemVariants}
-            className="mt-5 max-w-lg text-display-1 font-semibold text-ink"
-          >
-            Software para operações que não cabem em software genérico.
-          </motion.h1>
-
-          <motion.p variants={itemVariants} className="mt-5 max-w-md text-body-lg text-ink-dim">
-            Construímos SaaS verticais e sistemas sob medida para empresas que
-            precisam transformar processos complexos em operação digital
-            estruturada, rápida e estável.
-          </motion.p>
-
-          <motion.div variants={itemVariants} className="mt-9 flex flex-wrap items-center gap-3">
-            <a
-              href="/produtos"
-              className="group inline-flex items-center gap-2 rounded bg-primary px-4 py-2.5 text-[14px] font-medium text-white transition-colors duration-300 ease-system hover:bg-primary-dim"
-            >
-              Conhecer nossos produtos
-              <ArrowUpRight
-                size={15}
-                strokeWidth={2}
-                className="transition-transform duration-300 ease-system group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </a>
-            <a
-              href="/contato"
-              className="inline-flex items-center gap-2 rounded border border-line-strong px-4 py-2.5 text-[14px] font-medium text-ink transition-colors duration-300 ease-system hover:border-primary-soft hover:bg-elevated"
-            >
-              Construir um sistema
-            </a>
-          </motion.div>
-        </motion.div>
-
-        <div className="relative col-span-1 lg:col-span-6">
-          {/* Subtle Vision System backdrop — present, not dominant (design > 3D). */}
-          <div
-            className="pointer-events-none absolute -inset-10 opacity-30 blur-[1px] [mask-image:radial-gradient(closest-side,black,transparent)]"
-            aria-hidden
-          >
-            <GlobalScene className="h-full w-full" />
+      <div className="relative mx-auto max-w-editorial px-5 sm:px-8">
+        <div className="max-w-4xl">
+          <div className="inline-flex items-center gap-2.5 mb-6">
+            <span className="w-1.5 h-1.5 rounded-[1px] bg-[#FF6A3D]" aria-hidden="true" />
+            <span className="font-technical text-[11px] uppercase tracking-[0.14em] text-[#A1A1AA]">
+              Vision Solutions · Software House &amp; SaaS Studio
+            </span>
           </div>
 
-          <div className="relative">
-            <TorqueOsPanel />
+          <h1 className="text-[clamp(2.35rem,5.2vw,4.5rem)] font-semibold tracking-[-0.035em] text-[#EDEDEF] leading-[1.03]">
+            Software de gestão para quem{" "}
+            <span className="font-serif italic font-normal">opera</span> de verdade.
+          </h1>
+
+          <p className="mt-5 sm:mt-6 text-[16px] sm:text-[18px] text-[#A1A1AA] leading-[1.6] max-w-2xl">
+            Seis plataformas verticais próprias e engenharia sob medida para tirar oficinas, varejo, restaurantes, clínicas e emissão fiscal do improviso.
+          </p>
+
+          <div className="mt-8 flex flex-col sm:flex-row sm:items-center gap-3">
+            <a
+              href="#produtos"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#EDEDEF] hover:bg-white text-[#0A0A0B] text-[14px] font-medium tracking-[-0.01em] transition-colors"
+            >
+              <span>Explorar os 6 produtos</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </a>
+            <Link
+              href="/contato"
+              className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md border border-white/[0.14] bg-[#111113] hover:border-white/[0.26] hover:bg-[#17171A] text-[#EDEDEF] text-[14px] font-medium tracking-[-0.01em] transition-colors"
+            >
+              <span>Falar com engenharia</span>
+              <ArrowUpRight className="w-4 h-4 text-[#A1A1AA]" aria-hidden="true" />
+            </Link>
           </div>
         </div>
+
+        {/* Product Stage */}
+        {featuredProduct && (
+          <div className="mt-12 sm:mt-16">
+            <ProductVisual product={featuredProduct} priority />
+          </div>
+        )}
       </div>
     </section>
   );

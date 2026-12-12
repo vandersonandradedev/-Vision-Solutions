@@ -1,35 +1,29 @@
+import React from "react";
+
 interface PageHeaderProps {
+  code?: string;
   eyebrow: string;
   title: string;
   description?: string;
 }
 
-export function PageHeader({ eyebrow, title, description }: PageHeaderProps) {
+export function PageHeader({ code, eyebrow, title, description }: PageHeaderProps) {
   return (
-    <header className="relative border-b border-white/[0.07] bg-[#08090D] px-5 sm:px-6 pt-24 sm:pt-32 md:pt-36 pb-12 sm:pb-16 md:pb-20 overflow-hidden">
-      {/* Subtle directional gradient illumination */}
-      <div className="absolute top-0 left-1/4 w-[500px] h-[250px] bg-gradient-to-br from-primary/[0.07] via-transparent to-transparent pointer-events-none" />
-      
-      {/* Grid overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-30"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right,rgba(255,255,255,0.03) 1px,transparent 1px),linear-gradient(to bottom,rgba(255,255,255,0.03) 1px,transparent 1px)",
-          backgroundSize: "48px 48px",
-        }}
-      />
-
-      <div className="max-w-7xl mx-auto relative space-y-4 sm:space-y-5">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-[11px] font-medium text-white/60">
-          <span className="w-1.5 h-1.5 rounded-full bg-primary-soft" />
-          {eyebrow}
+    <header className="border-b border-white/[0.08] bg-[#0A0A0B] pt-14 pb-12 sm:pt-20 sm:pb-16">
+      <div className="mx-auto max-w-editorial px-5 sm:px-8">
+        <div className="flex items-center gap-2.5 mb-5">
+          <span className="w-1.5 h-1.5 rounded-[1px] bg-[#FF6A3D]" aria-hidden="true" />
+          <span className="font-technical text-[11px] uppercase tracking-[0.14em] text-[#A1A1AA]">
+            {code ? `${code} · ${eyebrow}` : eyebrow}
+          </span>
         </div>
-        <h1 className="text-[clamp(1.9rem,5vw,3.2rem)] font-bold text-white tracking-[-0.03em] leading-[1.12] max-w-3xl">
+
+        <h1 className="text-[clamp(2rem,4vw,3.35rem)] font-semibold tracking-[-0.03em] text-[#EDEDEF] leading-[1.07] max-w-4xl">
           {title}
         </h1>
+
         {description && (
-          <p className="text-[14px] sm:text-[16px] text-white/55 leading-relaxed max-w-2xl">
+          <p className="mt-5 text-[15px] sm:text-[17px] text-[#A1A1AA] leading-[1.65] max-w-2xl">
             {description}
           </p>
         )}

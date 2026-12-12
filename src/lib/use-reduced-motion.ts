@@ -2,11 +2,7 @@
 
 import { useEffect, useState } from "react";
 
-/**
- * Tracks the user's prefers-reduced-motion preference reactively.
- * The 3D system and any Framer Motion variants should read this
- * instead of animating unconditionally.
- */
+/** Tracks the user's prefers-reduced-motion preference reactively. */
 export function useReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
 
@@ -20,10 +16,4 @@ export function useReducedMotion(): boolean {
   }, []);
 
   return reduced;
-}
-
-/** Clamp device pixel ratio to keep WebGL cost predictable on 3x+ mobile screens. */
-export function getClampedDpr(): number {
-  if (typeof window === "undefined") return 1;
-  return Math.min(window.devicePixelRatio || 1, 2);
 }
