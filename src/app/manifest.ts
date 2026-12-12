@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Vision Solutions — Engenharia de Software & SaaS Verticais",
+    name: "Vision Solutions — Engenharia de Software e SaaS Verticais",
     short_name: "Vision Solutions",
     description:
-      "SaaS verticais em produção e sistemas sob medida para operações que superaram planilhas e ERPs genéricos.",
+      "Plataformas SaaS próprias e sistemas sob medida para operações que superaram planilhas e ERPs genéricos.",
     start_url: "/",
     display: "standalone",
     background_color: "#0A0A0B",

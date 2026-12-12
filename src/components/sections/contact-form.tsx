@@ -2,7 +2,7 @@
 
 import { useState, useEffect, type FormEvent } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { contact } from "@/data/contact";
 import { getProductBySlug } from "@/data/saas-products";
 
@@ -18,7 +18,9 @@ export function ContactForm() {
 
   useEffect(() => {
     if (selectedProduct && !message) {
-      setMessage(`Olá! Gostaria de conhecer melhor o ${selectedProduct.name} (${selectedProduct.category}) para nossa operação.`);
+      setMessage(
+        `Olá! Gostaria de conhecer melhor o ${selectedProduct.name} (${selectedProduct.category}) para nossa operação.`
+      );
     }
   }, [selectedProduct, message]);
 
@@ -42,10 +44,10 @@ export function ContactForm() {
       <div className="mb-6 pb-5 border-b border-white/[0.07] space-y-1">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="text-[18px] font-medium tracking-[-0.02em] text-[#EDEDEF]">
-            Inicie uma conversa técnica
+            Envie os detalhes do projeto
           </h2>
           {selectedProduct && (
-            <span className="font-technical text-[11px] px-2.5 py-0.5 rounded border border-[#FF6A3D]/40 bg-[#FF6A3D]/10 text-[#EDEDEF]">
+            <span className="text-[12px] px-2.5 py-0.5 rounded border border-white/[0.16] bg-[#17171A] text-[#EDEDEF]">
               Produto: {selectedProduct.name}
             </span>
           )}
@@ -58,7 +60,7 @@ export function ContactForm() {
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
           <label htmlFor="name" className="block text-[12.5px] font-medium text-[#EDEDEF]/85">
-            Seu nome <span className="text-[#FF6A3D]">*</span>
+            Seu nome
           </label>
           <input
             id="name"
@@ -66,35 +68,35 @@ export function ContactForm() {
             placeholder="Como podemos te chamar?"
             value={name}
             onChange={(event) => setName(event.target.value)}
-            className="mt-2 w-full rounded-md border border-white/[0.1] bg-[#0A0A0B] px-3.5 py-2.5 text-[14px] text-[#EDEDEF] placeholder:text-[#52525B] outline-none transition-colors focus-visible:border-[#FF6A3D]"
+            className="mt-2 w-full rounded-md border border-white/[0.1] bg-[#0A0A0B] px-3.5 py-2.5 text-[14px] text-[#EDEDEF] placeholder:text-[#52525B] outline-none transition-colors focus-visible:border-white/40"
           />
         </div>
 
         <div>
           <label htmlFor="company" className="block text-[12.5px] font-medium text-[#EDEDEF]/85">
-            Empresa ou operação
+            Empresa ou operação (opcional)
           </label>
           <input
             id="company"
             placeholder="Nome da sua empresa ou projeto"
             value={company}
             onChange={(event) => setCompany(event.target.value)}
-            className="mt-2 w-full rounded-md border border-white/[0.1] bg-[#0A0A0B] px-3.5 py-2.5 text-[14px] text-[#EDEDEF] placeholder:text-[#52525B] outline-none transition-colors focus-visible:border-[#FF6A3D]"
+            className="mt-2 w-full rounded-md border border-white/[0.1] bg-[#0A0A0B] px-3.5 py-2.5 text-[14px] text-[#EDEDEF] placeholder:text-[#52525B] outline-none transition-colors focus-visible:border-white/40"
           />
         </div>
 
         <div>
           <label htmlFor="message" className="block text-[12.5px] font-medium text-[#EDEDEF]/85">
-            Contexto da operação <span className="text-[#FF6A3D]">*</span>
+            Contexto da operação
           </label>
           <textarea
             id="message"
             required
             rows={5}
-            placeholder="Conte o fluxo atual, gargalos ou qual produto você deseja testar..."
+            placeholder="Conte o fluxo atual, gargalos ou qual produto você deseja conhecer..."
             value={message}
             onChange={(event) => setMessage(event.target.value)}
-            className="mt-2 w-full resize-none rounded-md border border-white/[0.1] bg-[#0A0A0B] px-3.5 py-2.5 text-[14px] text-[#EDEDEF] placeholder:text-[#52525B] outline-none transition-colors focus-visible:border-[#FF6A3D]"
+            className="mt-2 w-full resize-none rounded-md border border-white/[0.1] bg-[#0A0A0B] px-3.5 py-2.5 text-[14px] text-[#EDEDEF] placeholder:text-[#52525B] outline-none transition-colors focus-visible:border-white/40"
           />
         </div>
 
@@ -107,11 +109,8 @@ export function ContactForm() {
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </button>
 
-          <span className="text-[12px] text-[#71717A] flex items-center gap-1.5">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" aria-hidden="true" />
-            {submitted
-              ? "Cliente de e-mail acionado."
-              : "Atendimento direto com engenharia."}
+          <span className="text-[12px] text-[#71717A]">
+            {submitted ? "Cliente de e-mail acionado." : "Atendimento direto com quem desenvolve."}
           </span>
         </div>
       </form>

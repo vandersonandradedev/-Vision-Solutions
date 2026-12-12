@@ -15,8 +15,7 @@ export default function ContatoPage() {
   return (
     <div className="min-h-screen bg-[#0A0A0B] text-[#EDEDEF]">
       <PageHeader
-        code="05"
-        eyebrow="Contato Direto"
+        section="Contato"
         title="Fale diretamente com quem constrói o sistema."
         description="Sem intermediários comerciais: descreva a sua operação para avaliarmos qual produto atende melhor ou desenhar uma arquitetura sob medida."
       />
@@ -37,7 +36,7 @@ export default function ContatoPage() {
 
           <div className="lg:col-span-5 space-y-5">
             <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-6 space-y-4">
-              <div className="font-technical text-[11px] uppercase tracking-[0.14em] text-[#71717A]">
+              <div className="text-[13px] font-medium text-[#71717A]">
                 Canais diretos
               </div>
 
@@ -47,17 +46,15 @@ export default function ContatoPage() {
                   className="group flex items-center justify-between p-3.5 rounded-lg border border-white/[0.08] bg-[#0A0A0B] hover:border-white/[0.2] transition-colors"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <Mail className="w-4 h-4 text-[#FF6A3D] shrink-0" aria-hidden="true" />
+                    <Mail className="w-4 h-4 text-[#EDEDEF] shrink-0" aria-hidden="true" />
                     <div className="min-w-0">
-                      <div className="font-technical text-[10.5px] text-[#71717A]">
-                        E-mail
-                      </div>
+                      <div className="text-[11px] text-[#71717A]">E-mail</div>
                       <div className="text-[13.5px] text-[#EDEDEF] truncate">
                         {contact.email}
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-[#71717A] group-hover:text-[#EDEDEF] shrink-0" />
+                  <ArrowUpRight className="w-4 h-4 text-[#71717A] group-hover:text-[#EDEDEF] shrink-0" aria-hidden="true" />
                 </a>
 
                 <a
@@ -69,23 +66,19 @@ export default function ContatoPage() {
                   <div className="flex items-center gap-3 min-w-0">
                     <MessageSquare className="w-4 h-4 text-emerald-400 shrink-0" aria-hidden="true" />
                     <div className="min-w-0">
-                      <div className="font-technical text-[10.5px] text-[#71717A]">
-                        WhatsApp
-                      </div>
+                      <div className="text-[11px] text-[#71717A]">WhatsApp</div>
                       <div className="text-[13.5px] text-[#EDEDEF] truncate">
                         {contact.phone}
                       </div>
                     </div>
                   </div>
-                  <ArrowUpRight className="w-4 h-4 text-[#71717A] group-hover:text-[#EDEDEF] shrink-0" />
+                  <ArrowUpRight className="w-4 h-4 text-[#71717A] group-hover:text-[#EDEDEF] shrink-0" aria-hidden="true" />
                 </a>
 
                 <div className="flex items-center gap-3 p-3.5 rounded-lg border border-white/[0.08] bg-[#0A0A0B]">
                   <MapPin className="w-4 h-4 text-[#A1A1AA] shrink-0" aria-hidden="true" />
                   <div>
-                    <div className="font-technical text-[10.5px] text-[#71717A]">
-                      Base
-                    </div>
+                    <div className="text-[11px] text-[#71717A]">Base</div>
                     <div className="text-[13.5px] text-[#EDEDEF]">
                       {contact.location}
                     </div>
@@ -95,7 +88,7 @@ export default function ContatoPage() {
             </div>
 
             <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-6 space-y-2">
-              <div className="font-technical text-[11px] uppercase tracking-[0.14em] text-[#71717A]">
+              <div className="text-[13px] font-medium text-[#71717A]">
                 Atendimento de engenharia
               </div>
               <p className="text-[13.5px] text-[#A1A1AA] leading-relaxed">

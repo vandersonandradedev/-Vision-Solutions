@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { getProductBySlug, saasProducts } from "@/data/saas-products";
-import { StatusBadge } from "@/components/ui/status-badge";
 import { ProductVisual } from "@/components/products/product-visual";
 
 interface ProductPageProps {
@@ -47,7 +46,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
   return (
     <div className="min-h-screen bg-[#0A0A0B] text-[#EDEDEF]">
-      {/* Breadcrumb + Hero */}
       <header className="border-b border-white/[0.08] pt-10 pb-12 sm:pt-16 sm:pb-16">
         <div className="mx-auto max-w-editorial px-5 sm:px-8 space-y-6">
           <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-[#71717A]">
@@ -60,15 +58,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
             <div className="lg:col-span-8 space-y-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="font-technical text-[11px] text-[#FF6A3D]">
-                  {product.order}
-                </span>
-                <span className="text-[12.5px] text-[#A1A1AA]">{product.category}</span>
-                <StatusBadge status={product.status} />
-                <span className="font-technical text-[11px] text-[#71717A]">
-                  {product.architecture}
-                </span>
+              <div className="flex flex-wrap items-center gap-3 text-[13px] text-[#A1A1AA]">
+                <span>{product.category}</span>
+                <span className="text-[#71717A]">{product.architecture}</span>
               </div>
 
               <h1 className="text-[clamp(2.2rem,4.5vw,3.75rem)] font-semibold tracking-[-0.035em] text-[#EDEDEF] leading-[1.04]">
@@ -100,30 +92,27 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
       </header>
 
-      {/* Visual Stage */}
       <section className="py-10 sm:py-14 border-b border-white/[0.08] bg-[#0C0C0E]">
         <div className="mx-auto max-w-editorial px-5 sm:px-8">
           <ProductVisual product={product} priority />
         </div>
       </section>
 
-      {/* Technical Dossier */}
       <section className="py-16 sm:py-24 border-b border-white/[0.08]">
         <div className="mx-auto max-w-editorial px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          {/* Left Column */}
           <div className="lg:col-span-7 space-y-10">
             <div className="space-y-3">
-              <div className="font-technical text-[11px] uppercase tracking-[0.14em] text-[#71717A]">
+              <h2 className="text-[13px] font-medium text-[#71717A]">
                 Visão geral do sistema
-              </div>
+              </h2>
               <p className="text-[15.5px] sm:text-[16.5px] text-[#EDEDEF]/90 leading-[1.7]">
                 {product.description}
               </p>
             </div>
 
             <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-5 sm:p-6 space-y-2">
-              <div className="font-technical text-[11px] uppercase tracking-[0.14em] text-[#71717A]">
-                Para quem é
+              <div className="text-[13px] font-medium text-[#71717A]">
+                Para quem é indicado
               </div>
               <p className="text-[14.5px] text-[#A1A1AA] leading-relaxed">
                 {product.audience}
@@ -131,50 +120,40 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </div>
 
             <div className="space-y-4">
-              <div className="font-technical text-[11px] uppercase tracking-[0.14em] text-[#71717A]">
-                Destaques de engenharia
-              </div>
-              <div className="border-t border-white/[0.08] divide-y divide-white/[0.08]">
-                {product.highlights.map((item, idx) => (
-                  <div key={item} className="py-4 flex items-start gap-4">
-                    <span className="font-technical text-[11px] text-[#FF6A3D] mt-1 shrink-0">
-                      {String(idx + 1).padStart(2, "0")}
-                    </span>
-                    <p className="text-[14.5px] text-[#A1A1AA] leading-relaxed">
-                      {item}
-                    </p>
-                  </div>
+              <h2 className="text-[13px] font-medium text-[#71717A]">
+                Como funciona na prática
+              </h2>
+              <div className="border-t border-white/[0.08] divide-y divide-white/[0.08] border-b">
+                {product.highlights.map((item) => (
+                  <p
+                    key={item}
+                    className="py-4 text-[14.5px] text-[#A1A1AA] leading-relaxed"
+                  >
+                    {item}
+                  </p>
                 ))}
               </div>
             </div>
           </div>
 
-          {/* Right Column */}
           <div className="lg:col-span-5 space-y-6">
             <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-6 space-y-4">
-              <div className="font-technical text-[11px] uppercase tracking-[0.14em] text-[#71717A]">
+              <h2 className="text-[13px] font-medium text-[#71717A]">
                 Módulos operacionais
-              </div>
-              <ul className="space-y-2.5">
+              </h2>
+              <ul className="divide-y divide-white/[0.06]">
                 {product.modules.map((mod) => (
-                  <li
-                    key={mod}
-                    className="flex items-start gap-2.5 text-[14px] text-[#EDEDEF]/90"
-                  >
-                    <Check
-                      className="w-4 h-4 text-[#FF6A3D] shrink-0 mt-0.5"
-                      aria-hidden="true"
-                    />
-                    <span>{mod}</span>
+                  <li key={mod} className="py-2.5 text-[14px] text-[#EDEDEF]/90">
+                    {mod}
                   </li>
                 ))}
               </ul>
             </div>
 
             <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-6 space-y-4">
-              <div className="font-technical text-[11px] uppercase tracking-[0.14em] text-[#71717A]">
-                Stack &amp; Arquitetura
-              </div>
+              <h2 className="text-[13px] font-medium text-[#71717A]">
+                Stack e arquitetura
+              </h2>
               <div className="text-[13.5px] text-[#A1A1AA]">
                 {product.architecture}
               </div>
@@ -191,14 +170,11 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </div>
 
             <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-6 space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="font-technical text-[11px] uppercase tracking-[0.14em] text-[#71717A]">
-                  Status atual
-                </span>
-                <StatusBadge status={product.status} />
-              </div>
+              <h2 className="text-[14px] font-medium text-[#EDEDEF]">
+                Apresentação técnica
+              </h2>
               <p className="text-[13.5px] text-[#A1A1AA] leading-relaxed">
-                Quer agendar uma demonstração técnica ou avaliar implantação na sua operação?
+                Quer agendar uma demonstração ou avaliar a implantação na sua empresa?
               </p>
               <Link
                 href={`/contato?interesse=${product.slug}`}
@@ -212,7 +188,6 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
       </section>
 
-      {/* Prev / Next Product Navigation */}
       {prevProduct && nextProduct && (
         <section className="py-10 sm:py-12">
           <div className="mx-auto max-w-editorial px-5 sm:px-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -221,7 +196,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               className="group rounded-xl border border-white/[0.08] bg-[#111113] hover:border-white/[0.2] p-5 flex items-center justify-between gap-4 transition-colors"
             >
               <div className="space-y-1">
-                <span className="font-technical text-[11px] text-[#71717A] flex items-center gap-1.5">
+                <span className="text-[12px] text-[#71717A] flex items-center gap-1.5">
                   <ArrowLeft className="w-3 h-3" aria-hidden="true" />
                   Anterior
                 </span>
@@ -237,7 +212,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               className="group rounded-xl border border-white/[0.08] bg-[#111113] hover:border-white/[0.2] p-5 flex items-center justify-between gap-4 text-right sm:flex-row-reverse transition-colors"
             >
               <div className="space-y-1">
-                <span className="font-technical text-[11px] text-[#71717A] inline-flex items-center gap-1.5">
+                <span className="text-[12px] text-[#71717A] inline-flex items-center gap-1.5">
                   Próximo
                   <ArrowRight className="w-3 h-3" aria-hidden="true" />
                 </span>

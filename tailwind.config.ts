@@ -17,15 +17,6 @@ const config: Config = {
           tertiary: "#71717A",
           muted: "#52525B",
         },
-        accent: {
-          DEFAULT: "#FF6A3D",
-          hover: "#F25729",
-        },
-        status: {
-          prod: "#10B981",
-          beta: "#38BDF8",
-          pilot: "#F59E0B",
-        },
       },
       fontFamily: {
         sans: [
@@ -43,7 +34,6 @@ const config: Config = {
           "Consolas",
           "monospace",
         ],
-        serif: ["var(--font-instrument-serif)", "Georgia", "serif"],
       },
       maxWidth: {
         editorial: "1240px",

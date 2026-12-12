@@ -8,10 +8,9 @@ type ViewMode = "odontograma" | "agenda";
 interface ToothNote {
   number: string;
   name: string;
-  status: string;
-  tone: "normal" | "active" | "done";
   procedure: string;
   faces: string;
+  tone: "normal" | "active" | "done";
 }
 
 const TEETH_UPPER = ["18", "17", "16", "15", "14", "13", "12", "11", "21", "22", "23", "24", "25", "26", "27", "28"];
@@ -21,15 +20,13 @@ const TOOTH_DETAILS: Record<string, ToothNote> = {
   "36": {
     number: "36",
     name: "1º Molar Inferior Esquerdo",
-    status: "Em tratamento",
     tone: "active",
     procedure: "Restauração em resina composta Classe II",
-    faces: "Oclusal · Mesial",
+    faces: "Oclusal e Mesial",
   },
   "11": {
     number: "11",
     name: "Incisivo Central Superior Direito",
-    status: "Concluído",
     tone: "done",
     procedure: "Facetamento estético e polimento",
     faces: "Vestibular",
@@ -37,15 +34,13 @@ const TOOTH_DETAILS: Record<string, ToothNote> = {
   "46": {
     number: "46",
     name: "1º Molar Inferior Direito",
-    status: "Concluído",
     tone: "done",
     procedure: "Tratamento endodôntico concluído",
-    faces: "Oclusal · Canal",
+    faces: "Oclusal e Canal",
   },
   "24": {
     number: "24",
     name: "1º Pré-Molar Superior Esquerdo",
-    status: "Em tratamento",
     tone: "active",
     procedure: "Avaliação periodontal e profilaxia",
     faces: "Distal",
@@ -53,10 +48,10 @@ const TOOTH_DETAILS: Record<string, ToothNote> = {
 };
 
 const AGENDA_SLOTS = [
-  { time: "08:30", patient: "Mariana Costa", proc: "Restauração Classe II · Dente 36", chair: "Consultório 01", status: "Em atendimento" },
-  { time: "09:30", patient: "Rafael Nogueira", proc: "Profilaxia & Raspagem Supra", chair: "Consultório 02", status: "Confirmada" },
-  { time: "10:30", patient: "Camila Ferreira", proc: "Avaliação Endodôntica · Dente 46", chair: "Consultório 01", status: "Confirmada" },
-  { time: "14:00", patient: "Lucas Mendonça", proc: "Documentação & Rx Periapical", chair: "Consultório 02", status: "Agendada" },
+  { time: "08:30", patient: "Mariana Costa", proc: "Restauração Classe II (Dente 36)", chair: "Consultório 01", status: "Em atendimento" },
+  { time: "09:30", patient: "Rafael Nogueira", proc: "Profilaxia e Raspagem Supra", chair: "Consultório 02", status: "Confirmada" },
+  { time: "10:30", patient: "Camila Ferreira", proc: "Avaliação Endodôntica (Dente 46)", chair: "Consultório 01", status: "Confirmada" },
+  { time: "14:00", patient: "Lucas Mendonça", proc: "Documentação e Rx Periapical", chair: "Consultório 02", status: "Agendada" },
 ];
 
 export function SynDentMockup({ compact = false }: { compact?: boolean }) {
@@ -66,7 +61,6 @@ export function SynDentMockup({ compact = false }: { compact?: boolean }) {
   const activeNote: ToothNote = TOOTH_DETAILS[selectedTooth] ?? {
     number: selectedTooth,
     name: `Elemento Dentário ${selectedTooth}`,
-    status: "Hígido",
     tone: "normal",
     procedure: "Sem intercorrência registrada no prontuário",
     faces: "Nenhuma face marcada",
@@ -78,7 +72,6 @@ export function SynDentMockup({ compact = false }: { compact?: boolean }) {
         compact ? "min-h-[300px]" : "min-h-[340px]"
       }`}
     >
-      {/* Top Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 border-b border-white/[0.08] bg-[#111114]">
         <div className="flex items-center gap-2.5 min-w-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -88,11 +81,11 @@ export function SynDentMockup({ compact = false }: { compact?: boolean }) {
             className="w-5 h-5 rounded object-cover shrink-0 border border-white/10"
           />
           <span className="text-[12px] font-medium tracking-[-0.01em] text-[#EDEDEF] truncate">
-            SynDent · Gestão Odontológica
+            SynDent
           </span>
-          <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20 font-technical text-[10px] text-amber-300">
+          <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white/[0.05] border border-white/[0.08] font-technical text-[10px] text-[#A1A1AA]">
             <Lock className="w-2.5 h-2.5" />
-            Piloto · tenantId isolado
+            Clínica Odonto São Luís
           </span>
         </div>
 
@@ -123,7 +116,6 @@ export function SynDentMockup({ compact = false }: { compact?: boolean }) {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-12">
-        {/* Sidebar */}
         <aside className="hidden md:flex md:col-span-3 flex-col justify-between border-r border-white/[0.07] bg-[#0E0F12] p-3">
           <div className="space-y-1">
             {[
@@ -143,18 +135,17 @@ export function SynDentMockup({ compact = false }: { compact?: boolean }) {
                 }`}
               >
                 <span>{item.label}</span>
-                {item.active && <span className="w-1 h-1 rounded-full bg-[#FF6A3D]" />}
+                {item.active && <span className="w-1 h-1 rounded-full bg-[#EDEDEF]" />}
               </div>
             ))}
           </div>
 
           <div className="pt-3 mt-4 border-t border-white/[0.06] space-y-1 text-[10px] font-technical text-[#71717A]">
-            <div>Fastify · PostgreSQL 16</div>
-            <div>MinIO S3 · BullMQ</div>
+            <div>Fastify e PostgreSQL 16</div>
+            <div>MinIO S3 e BullMQ</div>
           </div>
         </aside>
 
-        {/* Main Content */}
         <div className="md:col-span-9 p-3.5 sm:p-4 space-y-3">
           {view === "odontograma" ? (
             <>
@@ -167,12 +158,11 @@ export function SynDentMockup({ compact = false }: { compact?: boolean }) {
                     Prontuário #SY-0412
                   </span>
                 </div>
-                <span className="font-technical text-[10px] text-[#A1A1AA]">
-                  Notação FDI · Clique em um dente
+                <span className="text-[11px] text-[#A1A1AA]">
+                  Notação FDI (selecione um dente)
                 </span>
               </div>
 
-              {/* Dental Arch Grid */}
               <div className="space-y-2 rounded-md border border-white/[0.07] bg-[#0E0F12] p-2.5 sm:p-3">
                 <div className="grid grid-cols-8 md:grid-cols-[repeat(16,minmax(0,1fr))] gap-1">
                   {TEETH_UPPER.map((tooth) => {
@@ -185,7 +175,7 @@ export function SynDentMockup({ compact = false }: { compact?: boolean }) {
                         onClick={() => setSelectedTooth(tooth)}
                         className={`py-1.5 rounded border font-technical text-[10px] transition-colors ${
                           isSelected
-                            ? "border-[#FF6A3D] bg-[#FF6A3D]/20 text-[#EDEDEF]"
+                            ? "border-white/70 bg-white/[0.16] text-[#EDEDEF]"
                             : detail?.tone === "active"
                               ? "border-amber-500/40 bg-amber-500/10 text-amber-200 hover:border-amber-400"
                               : detail?.tone === "done"
@@ -212,7 +202,7 @@ export function SynDentMockup({ compact = false }: { compact?: boolean }) {
                         onClick={() => setSelectedTooth(tooth)}
                         className={`py-1.5 rounded border font-technical text-[10px] transition-colors ${
                           isSelected
-                            ? "border-[#FF6A3D] bg-[#FF6A3D]/20 text-[#EDEDEF]"
+                            ? "border-white/70 bg-white/[0.16] text-[#EDEDEF]"
                             : detail?.tone === "active"
                               ? "border-amber-500/40 bg-amber-500/10 text-amber-200 hover:border-amber-400"
                               : detail?.tone === "done"
@@ -227,19 +217,18 @@ export function SynDentMockup({ compact = false }: { compact?: boolean }) {
                 </div>
               </div>
 
-              {/* Selected Tooth Details */}
               <div className="rounded-md border border-white/[0.08] bg-[#111216] p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
                 <div className="space-y-0.5">
                   <div className="flex items-center gap-2">
-                    <span className="font-technical text-[11px] font-semibold text-[#FF6A3D]">
+                    <span className="font-technical text-[11px] font-semibold text-[#EDEDEF]">
                       Dente {activeNote.number}
                     </span>
-                    <span className="text-[12px] font-medium text-[#EDEDEF]">
+                    <span className="text-[12px] font-medium text-[#A1A1AA]">
                       {activeNote.name}
                     </span>
                   </div>
                   <p className="text-[11.5px] text-[#A1A1AA]">
-                    {activeNote.procedure} · Faces: {activeNote.faces}
+                    {activeNote.procedure} — Faces: {activeNote.faces}
                   </p>
                 </div>
 
@@ -257,11 +246,11 @@ export function SynDentMockup({ compact = false }: { compact?: boolean }) {
                 <div className="flex items-center gap-2">
                   <Calendar className="w-3.5 h-3.5 text-sky-400" />
                   <span className="text-[12px] font-medium text-[#EDEDEF]">
-                    Agenda Clínica · Dia Operacional
+                    Agenda Clínica do Dia
                   </span>
                 </div>
-                <span className="font-technical text-[10px] text-[#71717A]">
-                  Confirmação assíncrona via BullMQ
+                <span className="text-[11px] text-[#71717A]">
+                  Confirmação via BullMQ
                 </span>
               </div>
 
@@ -272,7 +261,7 @@ export function SynDentMockup({ compact = false }: { compact?: boolean }) {
                     className="px-3 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="font-technical text-[11px] text-[#FF6A3D] shrink-0">
+                      <span className="font-technical text-[11px] text-[#EDEDEF] shrink-0">
                         {slot.time}
                       </span>
                       <div className="min-w-0">

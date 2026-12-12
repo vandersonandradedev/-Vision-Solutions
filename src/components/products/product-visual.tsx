@@ -34,10 +34,11 @@ export function ProductVisual({
         )}
       </div>
 
-      <div className="px-2.5 pt-2 pb-1 flex flex-wrap items-center justify-between gap-2 text-[11px] font-technical text-[#71717A]">
-        <span>
-          {product.name} · {product.category}
-        </span>
+      <div className="px-2.5 pt-2 pb-1 flex flex-wrap items-center justify-between gap-2 text-[12px] text-[#71717A]">
+        <div className="flex items-center gap-2">
+          <span className="font-medium text-[#A1A1AA]">{product.name}</span>
+          <span>{product.category}</span>
+        </div>
         <span>{product.architecture}</span>
       </div>
     </div>

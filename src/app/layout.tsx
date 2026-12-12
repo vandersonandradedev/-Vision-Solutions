@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import "./globals.css";
@@ -16,18 +16,10 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
 });
 
-const instrumentSerif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-instrument-serif",
-});
-
 const siteUrl = "https://visionsolutions.com.br";
-const title = "Vision Solutions — Engenharia de Software & SaaS Verticais";
+const title = "Vision Solutions — Engenharia de Software e SaaS Verticais";
 const description =
-  "Construímos SaaS verticais em produção e sistemas sob medida para empresas que superaram planilhas e softwares genéricos.";
+  "Construímos plataformas SaaS próprias e sistemas sob medida para empresas que superaram planilhas e softwares genéricos.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -84,10 +76,7 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
-    >
+    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="bg-[#0A0A0B] text-[#EDEDEF] font-sans antialiased overflow-x-hidden">
         <script
           type="application/ld+json"
@@ -96,7 +85,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
         <a
           href="#conteudo"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#17171A] focus:text-[#EDEDEF] focus:border focus:border-[#FF6A3D]"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#17171A] focus:text-[#EDEDEF] focus:border focus:border-white/30"
         >
           Ir para o conteúdo
         </a>

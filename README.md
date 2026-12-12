@@ -5,28 +5,28 @@ Site institucional e portfólio de produtos da **Vision Solutions** — software
 ## Stack
 
 - **Framework:** Next.js 15 (App Router) + React 19 + TypeScript strict
-- **Estilo:** Tailwind CSS 3.4 + tokens escuros editoriais (`#0A0A0B`, `#111113`, acento `#FF6A3D`)
-- **Tipografia:** `Geist`, `Geist_Mono` e `Instrument_Serif` via `next/font/google`
-- **Movimento:** Framer Motion com suporte completo a `prefers-reduced-motion`
+- **Estilo:** Tailwind CSS 3.4 + paleta escura neutra (`#0A0A0B`, `#111113`, `#17171A`, `#EDEDEF`)
+- **Tipografia:** `Geist` e `Geist_Mono` via `next/font/google`
+- **Movimento:** Framer Motion com suporte a `prefers-reduced-motion`
 
-## Produtos Ativos (`src/data/saas-products.ts`)
+## Produtos (`src/data/saas-products.ts`)
 
-1. **TorqueOS** (`/produtos/torqueos`) — ERP Automotivo (`Em produção`)
-2. **MesaGo** (`/produtos/mesago`) — Gestão para Restaurantes & Gastronomia (`Em produção`)
-3. **Emittee** (`/produtos/emittee`) — Emissão & Diagnóstico Fiscal SEFAZ (`Beta`)
-4. **Retail-OS** (`/produtos/retail-os`) — ERP para Varejo & Comércio (`Em produção`)
-5. **BarberCRM** (`/produtos/barbercrm`) — CRM & Gestão para Barbearias (`Em produção`)
-6. **SynDent** (`/produtos/syndent`) — SaaS para Clínicas Odontológicas (`Piloto`)
+1. **TorqueOS** (`/produtos/torqueos`) — ERP Automotivo
+2. **MesaGo** (`/produtos/mesago`) — Gestão para Restaurantes e Gastronomia
+3. **Emittee** (`/produtos/emittee`) — Emissão e Diagnóstico Fiscal SEFAZ
+4. **Retail-OS** (`/produtos/retail-os`) — ERP para Varejo e Comércio
+5. **BarberCRM** (`/produtos/barbercrm`) — CRM e Gestão para Barbearias
+6. **SynDent** (`/produtos/syndent`) — SaaS para Clínicas Odontológicas
 
 ## Rotas Principais
 
-- `/` — Home editorial (Hero com TorqueOS, faixa de portfólio, showcase interativo dos 6 produtos, processo em 4 etapas, spec sheet técnico, serviços sob medida e CTA)
+- `/` — Home (Hero com TorqueOS, showcase interativo dos 6 produtos, etapas de trabalho, arquitetura por camadas, serviços sob medida e contato)
 - `/produtos` — Índice completo dos 6 produtos
-- `/produtos/[slug]` — Ficha técnica estática (`generateStaticParams`) para cada produto
-- `/servicos` — Engenharia sob medida e metodologia
+- `/produtos/[slug]` — Detalhes estáticos (`generateStaticParams`) para cada produto
+- `/servicos` — Engenharia sob medida e etapas de trabalho
 - `/tecnologia` — Arquitetura em 5 camadas e padrões de código
 - `/sobre` — Posicionamento e princípios
-- `/contato` — Formulário técnico com suporte a `?interesse=[slug]` e canais diretos (`src/data/contact.ts`)
+- `/contato` — Formulário com suporte a `?interesse=[slug]` e canais diretos (`src/data/contact.ts`)
 
 ## Desenvolvimento
 

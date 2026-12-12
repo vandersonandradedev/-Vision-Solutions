@@ -19,7 +19,6 @@ export function Footer() {
     <footer className="border-t border-white/[0.08] bg-[#0A0A0B] text-[#EDEDEF]">
       <div className="mx-auto max-w-editorial px-5 sm:px-8 py-14 sm:py-16">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
-          {/* Brand Column */}
           <div className="md:col-span-4 space-y-4">
             <Link
               href="/"
@@ -42,38 +41,27 @@ export function Footer() {
               Estúdio de SaaS verticais e engenharia de software sob medida para operações reais.
             </p>
 
-            <div className="font-technical text-[11px] text-[#71717A]">
-              {contact.location}
-            </div>
+            <div className="text-[12.5px] text-[#71717A]">{contact.location}</div>
           </div>
 
-          {/* Products Column */}
           <div className="md:col-span-3 space-y-3.5">
-            <div className="font-technical text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
-              Produtos
-            </div>
+            <div className="text-[12.5px] font-medium text-[#71717A]">Produtos</div>
             <ul className="space-y-2">
               {saasProducts.map((product) => (
                 <li key={product.slug}>
                   <Link
                     href={`/produtos/${product.slug}`}
-                    className="group flex items-center justify-between text-[13.5px] text-[#A1A1AA] hover:text-[#EDEDEF] transition-colors"
+                    className="block text-[13.5px] text-[#A1A1AA] hover:text-[#EDEDEF] transition-colors"
                   >
-                    <span>{product.name}</span>
-                    <span className="font-technical text-[10.5px] text-[#71717A] group-hover:text-[#A1A1AA]">
-                      {product.status}
-                    </span>
+                    {product.name}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Company Column */}
           <div className="md:col-span-2 space-y-3.5">
-            <div className="font-technical text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
-              Empresa
-            </div>
+            <div className="text-[12.5px] font-medium text-[#71717A]">Empresa</div>
             <ul className="space-y-2">
               {COMPANY_LINKS.map((item) => (
                 <li key={item.href}>
@@ -88,11 +76,8 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contact & Legal Column */}
           <div className="md:col-span-3 space-y-3.5">
-            <div className="font-technical text-[11px] uppercase tracking-[0.12em] text-[#71717A]">
-              Contato direto
-            </div>
+            <div className="text-[12.5px] font-medium text-[#71717A]">Contato direto</div>
             <div className="space-y-2 text-[13.5px]">
               <a
                 href={`mailto:${contact.email}`}
