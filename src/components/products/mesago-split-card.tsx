@@ -1,47 +1,114 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
-import { Columns2, X } from "lucide-react";
+import gsap from "gsap";
+import { Flip } from "gsap/Flip";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {
+  Bike,
+  ChevronLeft,
+  ChevronRight,
+  Layers,
+  LayoutGrid,
+  Maximize2,
+  Minimize2,
+  PackageCheck,
+  UtensilsCrossed,
+  X,
+  type LucideIcon,
+} from "lucide-react";
+import { useMotionSettings } from "@/components/layout/motion-controller";
 
-interface MesaGoScreenView {
-  id: "geral" | "inventario" | "mesas" | "entregas";
+gsap.registerPlugin(Flip, ScrollTrigger);
+
+interface MesaGoCardItem {
+  id: "painel" | "inventario" | "mesas" | "entregas";
   label: string;
-  caption: string;
-  src: string;
-  transform: string;
+  subtitle: string;
+  tag: string;
+  description: string;
+  highlights: readonly string[];
+  imageSrc: string;
+  imagePosition: string;
+  imageScale: number;
+  floatVariant: "a" | "b" | "c" | "d";
+  icon: LucideIcon;
 }
 
-const DEFAULT_MESAGO_VIEW: MesaGoScreenView = {
-  id: "geral",
-  label: "Visão geral",
-  caption: "Painel operacional MesaGo",
-  src: "/images/mesago-preview.jpg",
-  transform: "scale(1) translate3d(0%, 0%, 0)",
+const DEFAULT_MESAGO_CARD: MesaGoCardItem = {
+  id: "painel",
+  label: "Painel MesaGo",
+  subtitle: "Visão unificada da operação",
+  tag: "Visão geral",
+  description: "Controle consolidado por unidade com isolamento RLS no PostgreSQL.",
+  highlights: [
+    "Painel multi-unidade em tempo real",
+    "Isolamento por filial com PostgreSQL RLS",
+    "Fechamento separado por forma de pagamento",
+  ],
+  imageSrc: "/images/mesago-preview.jpg",
+  imagePosition: "50% 50%",
+  imageScale: 1,
+  floatVariant: "a",
+  icon: UtensilsCrossed,
 };
 
-const MESAGO_VIEWS: readonly MesaGoScreenView[] = [
-  DEFAULT_MESAGO_VIEW,
+const MESAGO_CARDS: readonly MesaGoCardItem[] = [
+  DEFAULT_MESAGO_CARD,
   {
     id: "inventario",
-    label: "Inventário",
-    caption: "Inventário e alertas de estoque",
-    src: "/images/mesago-preview.jpg",
-    transform: "scale(1.85) translate3d(15%, 4%, 0)",
+    label: "Inventário e Estoque",
+    subtitle: "Insumos e CMV em tempo real",
+    tag: "Estoque",
+    description: "Alertas visuais de reposição e baixa automática por ficha técnica.",
+    highlights: [
+      "Alerta de estoque baixo por insumo",
+      "Cálculo contínuo de CMV",
+      "Histórico de entradas e perdas",
+    ],
+    imageSrc: "/images/mesago-preview.jpg",
+    imagePosition: "22% 48%",
+    imageScale: 1.72,
+    floatVariant: "b",
+    icon: PackageCheck,
   },
   {
     id: "mesas",
-    label: "Mesas",
-    caption: "Reservas e mapa de mesas",
-    src: "/images/mesago-preview.jpg",
-    transform: "scale(1.9) translate3d(-1%, 3%, 0)",
+    label: "Mesas e Reservas",
+    subtitle: "Salão, comandas e Cardápio QR",
+    tag: "Salão",
+    description:
+      "Mapa visual de mesas ocupadas, reservas do dia e pedidos via QR Code.",
+    highlights: [
+      "Cardápio digital com QR por mesa",
+      "Mapa de reservas e status em tempo real",
+      "PDV de balcão e divisão de conta",
+    ],
+    imageSrc: "/images/mesago-preview.jpg",
+    imagePosition: "50% 48%",
+    imageScale: 1.78,
+    floatVariant: "c",
+    icon: LayoutGrid,
   },
   {
     id: "entregas",
-    label: "Entregas",
-    caption: "Análise de entregas e rotas",
-    src: "/images/mesago-preview.jpg",
-    transform: "scale(1.85) translate3d(-16%, 3%, 0)",
+    label: "Cozinha KDS e Entregas",
+    subtitle: "Preparo, rotas e WhatsApp",
+    tag: "Expedição",
+    description:
+      "Monitor KDS com tempo de preparo, central de motoboys e alertas no WhatsApp.",
+    highlights: [
+      "Monitor KDS com alertas por tempo",
+      "Taxa automática por bairro e fila de motoboys",
+      "Atualizações automáticas via WhatsApp",
+    ],
+    imageSrc: "/images/mesago-preview.jpg",
+    imagePosition: "78% 48%",
+    imageScale: 1.72,
+    floatVariant: "d",
+    icon: Bike,
   },
 ];
 
@@ -54,177 +121,403 @@ export function MesaGoSplitCard({
   compact = false,
   priority = false,
 }: MesaGoSplitCardProps) {
+  const { isPaused } = useMotionSettings();
   const [isOpen, setIsOpen] = useState(false);
-  const [activeViewId, setActiveViewId] =
-    useState<MesaGoScreenView["id"]>("geral");
+  const [isFlipping, setIsFlipping] = useState(false);
+  const [selectedCardId, setSelectedCardId] =
+    useState<MesaGoCardItem["id"] | null>(null);
+  const [isModuleZoomed, setIsModuleZoomed] = useState(false);
+  const [mounted, setMounted] = useState(false);
 
-  const activeView =
-    MESAGO_VIEWS.find((view) => view.id === activeViewId) ?? DEFAULT_MESAGO_VIEW;
-
-  const handleClose = () => {
-    setIsOpen(false);
-    setActiveViewId("geral");
-  };
+  const stageRef = useRef<HTMLDivElement>(null);
+  const flipStateRef = useRef<Flip.FlipState | null>(null);
+  const prevHeightRef = useRef<number | null>(null);
+  const flipTlRef = useRef<gsap.core.Timeline | null>(null);
+  const heightTweenRef = useRef<gsap.core.Tween | null>(null);
 
   useEffect(() => {
-    if (!isOpen) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsOpen(false);
-        setActiveViewId("geral");
+    setMounted(true);
+  }, []);
+
+  const toggleOpen = (nextOpen: boolean) => {
+    if (nextOpen === isOpen) return;
+    if (!nextOpen) {
+      setSelectedCardId(null);
+      setIsModuleZoomed(false);
+    }
+
+    const stageEl = stageRef.current;
+    if (stageEl && !isPaused) {
+      const slots = stageEl.querySelectorAll<HTMLElement>("[data-mesago-slot]");
+      flipTlRef.current?.kill();
+      flipTlRef.current = null;
+      heightTweenRef.current?.kill();
+      heightTweenRef.current = null;
+      gsap.killTweensOf(stageEl);
+      gsap.killTweensOf(slots);
+
+      prevHeightRef.current = stageEl.offsetHeight;
+      flipStateRef.current = Flip.getState(slots);
+
+      gsap.set(stageEl, { clearProps: "height" });
+      gsap.set(slots, {
+        clearProps: "position,left,top,width,height,zIndex,transform",
+      });
+
+      setIsFlipping(true);
+    }
+
+    setIsOpen(nextOpen);
+  };
+
+  useLayoutEffect(() => {
+    const state = flipStateRef.current;
+    const prevHeight = prevHeightRef.current;
+    const stageEl = stageRef.current;
+    flipStateRef.current = null;
+    prevHeightRef.current = null;
+
+    if (!state || !stageEl || isPaused) {
+      setIsFlipping(false);
+      return;
+    }
+
+    const nextHeight = stageEl.offsetHeight;
+    if (prevHeight !== null && Math.abs(nextHeight - prevHeight) > 2) {
+      heightTweenRef.current = gsap.fromTo(
+        stageEl,
+        { height: prevHeight },
+        {
+          height: nextHeight,
+          duration: isOpen ? 0.56 : 0.42,
+          ease: isOpen ? "power3.out" : "power3.inOut",
+          clearProps: "height",
+        }
+      );
+    }
+
+    flipTlRef.current = Flip.from(state, {
+      duration: isOpen ? 0.64 : 0.44,
+      ease: isOpen ? "power3.out" : "power3.inOut",
+      stagger: isOpen ? { amount: 0.14, from: "start" } : 0.03,
+      scale: true,
+      absolute: true,
+      clearProps: "transform",
+      onComplete: () => {
+        flipTlRef.current = null;
+        setIsFlipping(false);
+        ScrollTrigger.refresh();
+        window.dispatchEvent(new Event("resize"));
+      },
+    });
+  }, [isOpen, isPaused]);
+
+  useEffect(() => {
+    const stageEl = stageRef.current;
+    return () => {
+      flipTlRef.current?.kill();
+      heightTweenRef.current?.kill();
+      if (stageEl) {
+        gsap.killTweensOf(stageEl);
+        gsap.killTweensOf(stageEl.querySelectorAll("[data-mesago-slot]"));
       }
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen && selectedCardId === null) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (selectedCardId !== null) {
+        setSelectedCardId(null);
+        setIsModuleZoomed(false);
+        return;
+      }
+      toggleOpen(false);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isOpen]);
+  });
+
+  const selectedIndex =
+    selectedCardId !== null
+      ? MESAGO_CARDS.findIndex((card) => card.id === selectedCardId)
+      : -1;
+  const selectedCard =
+    selectedIndex >= 0 ? (MESAGO_CARDS[selectedIndex] ?? DEFAULT_MESAGO_CARD) : null;
+
+  const navigateModal = (delta: number) => {
+    if (selectedIndex < 0) return;
+    const nextIdx =
+      (selectedIndex + delta + MESAGO_CARDS.length) % MESAGO_CARDS.length;
+    const nextCard = MESAGO_CARDS[nextIdx] ?? DEFAULT_MESAGO_CARD;
+    setSelectedCardId(nextCard.id);
+    setIsModuleZoomed(nextCard.id !== "painel");
+  };
+
+  const openModal = (card: MesaGoCardItem) => {
+    setSelectedCardId(card.id);
+    setIsModuleZoomed(false);
+  };
 
   return (
-    <div
-      data-open={isOpen ? "true" : "false"}
-      className={`mesago-split-root relative w-full overflow-hidden rounded-xl border border-[#111114]/15 bg-[#111114] select-none ${
-        compact
-          ? "min-h-[240px] sm:min-h-0 sm:aspect-[16/8]"
-          : "min-h-[270px] sm:min-h-0 sm:aspect-[16/8]"
-      }`}
-    >
-      {/* Camada 1: Imagem do sistema sob as folhas */}
+    <>
       <div
         data-open={isOpen ? "true" : "false"}
-        aria-hidden={!isOpen}
-        className="mesago-split-stage absolute inset-0 overflow-hidden bg-[#111114]"
+        data-flipping={isFlipping ? "true" : "false"}
+        className="mesago-deck-root mesago-studio-grid relative w-full overflow-hidden rounded-2xl border border-[#111114]/[0.1] bg-[#EAEAE5]/75 p-4 sm:p-6 select-none"
       >
-        <div
-          className="mesago-screen-focus relative h-full w-full"
-          style={{ transform: activeView.transform }}
-        >
-          <Image
-            src={activeView.src}
-            alt={`MesaGo: ${activeView.caption}`}
-            fill
-            priority={priority}
-            sizes="(max-width: 1024px) 100vw, 760px"
-            className="object-cover object-center"
-          />
-        </div>
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#111114]/75 to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#111114]/85 to-transparent"
-        />
-      </div>
-
-      {/* Camada 2: Controles ativos quando o card está aberto */}
-      <div
-        data-open={isOpen ? "true" : "false"}
-        aria-hidden={!isOpen}
-        className="mesago-split-controls pointer-events-none absolute inset-0 z-20 flex flex-col justify-between p-3 sm:p-4"
-      >
-        <div className="flex items-center justify-between gap-2">
-          <span className="mesago-split-interactive inline-flex items-center rounded-full border border-white/15 bg-[#111114]/80 px-3 py-1 text-[11.5px] font-medium text-[#F4F4F1] backdrop-blur-md">
-            {activeView.caption}
-          </span>
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 sm:pb-4">
+          <div className="flex items-center gap-2.5 text-[12px]">
+            <span className="font-technical font-semibold text-[#274060]">
+              MesaGo
+            </span>
+            <span className="text-[#52525B]">
+              {isOpen ? "4 cards do sistema" : "Toque para dividir os cards"}
+            </span>
+          </div>
 
           <button
             type="button"
-            onClick={handleClose}
-            tabIndex={isOpen ? 0 : -1}
-            aria-label="Fechar prévia do sistema MesaGo"
-            className="mesago-split-interactive pressable inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#111114]/85 px-3 py-1 text-[11.5px] font-medium text-[#F4F4F1] backdrop-blur-md hover:bg-[#111114]"
+            onClick={() => toggleOpen(!isOpen)}
+            aria-expanded={isOpen}
+            className="pressable inline-flex items-center gap-1.5 rounded-full border border-[#111114]/15 bg-white/90 px-3.5 py-1.5 text-[12px] font-medium text-[#111114] shadow-sm hover:border-[#274060]/40 hover:text-[#274060]"
           >
-            <X className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Fechar</span>
+            {isOpen ? (
+              <>
+                <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Reunir cards</span>
+              </>
+            ) : (
+              <>
+                <Layers className="h-3.5 w-3.5 text-[#274060]" aria-hidden="true" />
+                <span>Dividir cards</span>
+              </>
+            )}
           </button>
         </div>
 
         <div
-          role="group"
-          aria-label="Selecionar visão do MesaGo"
-          className="mesago-split-interactive flex flex-wrap items-center gap-1.5"
+          ref={stageRef}
+          className={
+            isOpen
+              ? `relative grid grid-cols-1 gap-4 pt-1 pb-1 sm:grid-cols-2 sm:gap-5 ${
+                  compact ? "" : "lg:grid-cols-4"
+                }`
+              : "relative mx-auto flex min-h-[265px] w-full items-center justify-center py-4 sm:min-h-[295px]"
+          }
         >
-          {MESAGO_VIEWS.map((view) => {
-            const active = view.id === activeView.id;
+          {MESAGO_CARDS.map((card, index) => {
+            const Icon = card.icon;
+            const isStackedPeek = !isOpen && index > 0;
+
             return (
-              <button
-                key={view.id}
-                type="button"
-                onClick={() => setActiveViewId(view.id)}
-                tabIndex={isOpen ? 0 : -1}
-                aria-pressed={active}
-                className={`pressable rounded-full border px-3 py-1 text-[11.5px] font-medium backdrop-blur-md transition-colors duration-150 ${
-                  active
-                    ? "border-white/25 bg-[#274060] text-[#F4F4F1]"
-                    : "border-white/15 bg-[#111114]/80 text-[#D4D4DC] hover:text-white"
-                }`}
+              <div
+                key={card.id}
+                data-mesago-slot={card.id}
+                data-stack-index={index}
+                className={
+                  isOpen
+                    ? "relative w-full"
+                    : `absolute w-[min(100%,300px)] ${
+                        compact ? "sm:w-[340px]" : "sm:w-[390px]"
+                      } ${isStackedPeek ? "pointer-events-none" : ""}`
+                }
               >
-                {view.label}
-              </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!isOpen) {
+                      toggleOpen(true);
+                      return;
+                    }
+                    openModal(card);
+                  }}
+                  tabIndex={isStackedPeek ? -1 : 0}
+                  aria-hidden={isStackedPeek || undefined}
+                  aria-label={
+                    isOpen
+                      ? `Inspecionar card ${card.label} do MesaGo`
+                      : "Dividir card do MesaGo em 4 cards flutuantes"
+                  }
+                  data-floating={isOpen && !isFlipping ? "true" : "false"}
+                  data-float-variant={card.floatVariant}
+                  className="mesago-floating-card group flex w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#111114]/[0.12] bg-white text-left"
+                >
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#111114]/[0.08] bg-[#12151C]">
+                    <Image
+                      src={card.imageSrc}
+                      alt={`MesaGo: ${card.label}`}
+                      fill
+                      priority={priority && index === 0}
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 340px"
+                      className="object-cover"
+                      style={{
+                        objectPosition: card.imagePosition,
+                        transform: `scale(${card.imageScale})`,
+                        transformOrigin: card.imagePosition,
+                      }}
+                    />
+
+                    <span className="font-technical absolute top-2.5 left-2.5 rounded-full border border-white/15 bg-[#111114]/75 px-2.5 py-0.5 text-[10.5px] font-medium text-[#F4F4F1] backdrop-blur-sm">
+                      {card.tag}
+                    </span>
+
+                    {isOpen && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-2.5 right-2.5 inline-flex h-7 w-7 items-center justify-center rounded-full border border-white/15 bg-[#111114]/75 text-[#F4F4F1] backdrop-blur-sm transition-colors duration-150 group-hover:bg-[#274060]"
+                      >
+                        <Maximize2 className="h-3.5 w-3.5" />
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="flex flex-1 flex-col justify-between gap-1.5 bg-white p-3.5 sm:p-4">
+                    <div className="flex items-center gap-2">
+                      <Icon
+                        className="h-3.5 w-3.5 shrink-0 text-[#274060]"
+                        aria-hidden="true"
+                      />
+                      <span className="font-display text-[15px] font-semibold tracking-[-0.02em] text-[#111114]">
+                        {card.label}
+                      </span>
+                    </div>
+
+                    {isOpen ? (
+                      <p className="text-[12.5px] leading-snug text-[#52525B]">
+                        {card.description}
+                      </p>
+                    ) : (
+                      <div className="flex items-center justify-between gap-2 text-[12px]">
+                        <span className="truncate text-[#52525B]">
+                          {card.subtitle}
+                        </span>
+                        <span className="font-technical shrink-0 text-[11px] font-medium text-[#274060]">
+                          4 módulos
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                </button>
+              </div>
             );
           })}
         </div>
       </div>
 
-      {/* Camada 3: Duas folhas que se dividem ao abrir */}
-      <div
-        aria-hidden="true"
-        className="mesago-split-leaf-left absolute inset-y-0 left-0 z-10 flex w-1/2 flex-col justify-between border-r border-white/[0.12] bg-[#151820] p-4 sm:p-6"
-      >
-        <span className="font-technical text-[10.5px] font-medium text-[#9FB8D8]">
-          MesaGo
-        </span>
-        <div className="space-y-1.5 pr-2">
-          <div className="font-display text-[16px] font-semibold leading-tight tracking-[-0.03em] text-[#F4F4F1] sm:text-[21px]">
-            Gestão para restaurantes
-          </div>
-          <p className="hidden text-[12px] leading-snug text-[#A1A1AA] sm:block">
-            Cardápio QR, PDV, cozinha KDS e entregas
-          </p>
-        </div>
-      </div>
+      {mounted &&
+        selectedCard &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="mesago-modal-title"
+            onClick={() => {
+              setSelectedCardId(null);
+              setIsModuleZoomed(false);
+            }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#111114]/55 p-4 backdrop-blur-sm sm:p-6"
+          >
+            <div
+              onClick={(event) => event.stopPropagation()}
+              className="panel-swap-enter relative w-full max-w-3xl overflow-hidden rounded-2xl border border-[#111114]/15 bg-[#F4F4F1] shadow-2xl"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#111114]/[0.1] bg-white px-4 py-3.5 sm:px-6">
+                <div className="min-w-0 space-y-0.5">
+                  <h3
+                    id="mesago-modal-title"
+                    className="font-display text-[18px] font-semibold tracking-[-0.025em] text-[#111114] truncate"
+                  >
+                    {selectedCard.label}
+                  </h3>
+                  <p className="text-[13px] text-[#52525B] truncate">
+                    {selectedCard.subtitle}
+                  </p>
+                </div>
 
-      <div
-        aria-hidden="true"
-        className="mesago-split-leaf-right absolute inset-y-0 right-0 z-10 flex w-1/2 flex-col items-end justify-between overflow-hidden border-l border-white/[0.08] bg-[#1B1F2A] p-4 text-right sm:p-6"
-      >
-        <Image
-          src="/images/mesago-preview.jpg"
-          alt=""
-          fill
-          sizes="(max-width: 1024px) 50vw, 380px"
-          className="pointer-events-none object-cover object-right opacity-[0.14]"
-        />
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-l from-[#14171F]/80 via-[#181C26]/85 to-[#1B1F2A]/95" />
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {selectedCard.id !== "painel" && (
+                    <button
+                      type="button"
+                      onClick={() => setIsModuleZoomed((prev) => !prev)}
+                      className="pressable rounded-full border border-[#111114]/15 bg-[#F4F4F1] px-3 py-1.5 text-[12px] font-medium text-[#111114] hover:border-[#274060]/40 hover:text-[#274060]"
+                    >
+                      {isModuleZoomed ? "Tela completa" : "Foco no módulo"}
+                    </button>
+                  )}
 
-        <span className="font-technical relative z-10 text-[10.5px] text-[#C4C4CC]">
-          Multi-tenant RLS
-        </span>
-        <div className="relative z-10 pl-2">
-          <div className="font-technical text-[11px] text-[#E4E4E9]">
-            Neon Postgres e Redis
-          </div>
-          <p className="mt-1 hidden text-[12px] text-[#9A9AA6] sm:block">
-            4 visões do sistema
-          </p>
-        </div>
-      </div>
+                  <button
+                    type="button"
+                    onClick={() => navigateModal(-1)}
+                    aria-label="Card anterior"
+                    className="pressable inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#111114]/15 bg-white text-[#111114] hover:border-[#111114]/35"
+                  >
+                    <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => navigateModal(1)}
+                    aria-label="Próximo card"
+                    className="pressable inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#111114]/15 bg-white text-[#111114] hover:border-[#111114]/35"
+                  >
+                    <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedCardId(null);
+                      setIsModuleZoomed(false);
+                    }}
+                    aria-label="Fechar detalhes do card"
+                    className="pressable inline-flex h-8 items-center gap-1 rounded-full bg-[#111114] px-3 text-[12px] font-medium text-[#F4F4F1]"
+                  >
+                    <X className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Fechar</span>
+                  </button>
+                </div>
+              </div>
 
-      {/* Camada 4: Gatilho de abertura sobre a fenda central */}
-      <button
-        type="button"
-        onClick={() => setIsOpen(true)}
-        aria-expanded={isOpen}
-        aria-label="Abrir card do MesaGo e exibir imagem do sistema"
-        tabIndex={isOpen ? -1 : 0}
-        data-open={isOpen ? "true" : "false"}
-        className="mesago-split-trigger absolute inset-0 z-20 flex cursor-pointer items-center justify-center focus-visible:outline-none"
-      >
-        <span className="mesago-split-pill pressable inline-flex items-center gap-2 rounded-full border border-white/20 bg-[#F4F4F1] px-4 py-2 text-[12.5px] font-semibold tracking-[-0.01em] text-[#111114] shadow-lg">
-          <Columns2 className="h-3.5 w-3.5 text-[#274060]" aria-hidden="true" />
-          <span>Abrir sistema</span>
-        </span>
-      </button>
-    </div>
+              <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#111114]">
+                <Image
+                  src={selectedCard.imageSrc}
+                  alt={`Visualização completa: ${selectedCard.label}`}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 768px"
+                  className="object-cover transition-transform duration-300"
+                  style={{
+                    objectPosition: isModuleZoomed
+                      ? selectedCard.imagePosition
+                      : "50% 50%",
+                    transform: isModuleZoomed
+                      ? `scale(${selectedCard.imageScale})`
+                      : "scale(1)",
+                    transformOrigin: isModuleZoomed
+                      ? selectedCard.imagePosition
+                      : "50% 50%",
+                  }}
+                />
+              </div>
+
+              <div className="space-y-3 bg-white px-4 py-4 sm:px-6 sm:py-5">
+                <p className="text-[14px] leading-relaxed text-[#52525B]">
+                  {selectedCard.description}
+                </p>
+                <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                  {selectedCard.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-xl border border-[#111114]/[0.09] bg-[#F4F4F1] px-3 py-2 text-[12.5px] font-medium text-[#111114]"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+    </>
   );
 }
