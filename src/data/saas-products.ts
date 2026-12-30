@@ -65,7 +65,16 @@ export const saasProducts: SaasProduct[] = [
       "Fechamento de caixa com conferência separada para Espécie, PIX, Crédito e Débito.",
       "Permissões granulares por função: Dono, Gerente, Caixa, Cozinha e Entregador.",
     ],
-    stack: ["React 19", "Vite 8", "Tailwind v4", "Express 5", "Neon PostgreSQL", "Redis", "Evolution API", "Stripe"],
+    stack: [
+      "React 19",
+      "Vite 8",
+      "Tailwind v4",
+      "Express 5",
+      "Neon PostgreSQL",
+      "Redis",
+      "Evolution API",
+      "Stripe",
+    ],
     image: "/images/mesago-preview.jpg",
   },
   {
@@ -76,7 +85,8 @@ export const saasProducts: SaasProduct[] = [
     oneLiner: "Emissão direta de NF-e 55 e NFC-e 65 na SEFAZ com validação pré-voo e diagnóstico.",
     description:
       "Plataforma fiscal sem intermediários: assina XMLDSig nativamente, comunica via SOAP 1.2 com TLS 1.2 mútuo usando certificado ICP-Brasil A1 e executa validação determinística antes do envio para evitar rejeições na SEFAZ.",
-    audience: "Empresas e operações que precisam emitir NF-e e NFC-e direto na SEFAZ com controle técnico.",
+    audience:
+      "Empresas e operações que precisam emitir NF-e e NFC-e direto na SEFAZ com controle técnico.",
     modules: [
       "Transmissão Direta SEFAZ (mTLS A1)",
       "Validação Pré-Voo (Preflight Gate)",
@@ -119,7 +129,15 @@ export const saasProducts: SaasProduct[] = [
       "Planos recorrentes Starter e Pro gerenciados via Stripe Checkout e Customer Portal.",
       "Controle de acesso em 6 perfis (Super Admin, Admin, Gerente, Caixa, Estoquista, Vendedor) e auditoria por IP.",
     ],
-    stack: ["Next.js 14", "NestJS", "Prisma", "PostgreSQL (Neon)", "TanStack Query", "Tailwind CSS", "Stripe"],
+    stack: [
+      "Next.js 14",
+      "NestJS",
+      "Prisma",
+      "PostgreSQL (Neon)",
+      "TanStack Query",
+      "Tailwind CSS",
+      "Stripe",
+    ],
     image: "/images/retailos-preview.jpg",
   },
   {
@@ -172,7 +190,17 @@ export const saasProducts: SaasProduct[] = [
       "Telemetria estruturada com OpenTelemetry, Prometheus e painéis no Grafana.",
       "Implantação acompanhada junto a clínicas parceiras para validação de fluxos reais.",
     ],
-    stack: ["Next.js 15", "React 19", "Fastify", "Zod", "Prisma", "PostgreSQL 16", "BullMQ", "Redis", "MinIO"],
+    stack: [
+      "Next.js 15",
+      "React 19",
+      "Fastify",
+      "Zod",
+      "Prisma",
+      "PostgreSQL 16",
+      "BullMQ",
+      "Redis",
+      "MinIO",
+    ],
     logo: "/images/syndent-logo.png",
   },
 ];

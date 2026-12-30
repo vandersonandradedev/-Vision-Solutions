@@ -11,14 +11,14 @@ export const techLayers: TechLayer[] = [
     role: "Apresentação",
     technologies: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS", "Electron"],
     detail:
-      "Aplicações web responsivas e clientes desktop Electron para uso contínuo em balcões e frentes de caixa.",
+      "Aplicações web rápidas e clientes desktop Electron para uso contínuo em balcões, oficinas e frentes de caixa.",
   },
   {
     layer: "API e Regras de Negócio",
     role: "Servidor",
     technologies: ["NestJS", "Fastify", "Express 5", "Zod", "JWT HTTPOnly"],
     detail:
-      "Serviços modulares com validação de contratos, controle de acesso por perfil (RBAC) e chaves de idempotência.",
+      "Serviços modulares com validação estrita de contratos, controle de acesso por perfil (RBAC) e chaves de idempotência.",
   },
   {
     layer: "Persistência e Multi-Tenancy",
@@ -32,7 +32,7 @@ export const techLayers: TechLayer[] = [
     role: "Workers",
     technologies: ["Redis", "BullMQ", "Backoff Exponencial", "Cron Schedulers"],
     detail:
-      "Processamento paralelo de XML fiscal, disparos de WhatsApp, conciliações e backups GZIP fora da requisição HTTP.",
+      "Processamento em background de XML fiscal, disparos de WhatsApp, conciliações e backups compactados fora da requisição HTTP.",
   },
   {
     layer: "Segurança, Fiscal e Infra",

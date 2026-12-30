@@ -3,100 +3,71 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/ui/page-header";
 import { principles } from "@/data/principles";
-import { saasProducts } from "@/data/saas-products";
+import { contact } from "@/data/contact";
 
 export const metadata: Metadata = {
   title: "Sobre",
   description:
-    "Quem é a Vision Solutions, como projetamos software em São Luís (MA) e os princípios por trás dos nossos seis produtos.",
+    "Conheça a Vision Solutions: engenharia de software sob encomenda sediada em São Luís, MA, com foco em sistemas operacionais reais.",
 };
 
 export default function SobrePage() {
   return (
-    <div className="min-h-screen bg-[#0A0A0B] text-[#EDEDEF]">
+    <div className="min-h-screen bg-[#F4F4F1] text-[#111114]">
       <PageHeader
-        section="Sobre"
-        title="Software house e estúdio de produtos construído na prática."
-        description="Sediada em São Luís (MA), a Vision Solutions projeta SaaS verticais próprios e sistemas corporativos sob medida para operações que superaram planilhas e pacotes genéricos."
+        title="Engenharia direta com quem conhece a operação."
+        description="A Vision Solutions desenvolve software sob medida e sistemas verticais próprios a partir de São Luís, Maranhão, para empresas em todo o Brasil."
+        backHref="/"
       />
 
-      <section className="py-16 sm:py-24 border-b border-white/[0.08]">
-        <div className="mx-auto max-w-editorial px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-          <div className="lg:col-span-5">
-            <h2 className="text-[clamp(1.65rem,3vw,2.4rem)] font-semibold tracking-[-0.03em] text-[#EDEDEF] leading-[1.12]">
-              O gargalo raramente é a equipe. Quase sempre é a ferramenta.
-            </h2>
+      <section className="px-5 py-14 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-editorial space-y-14">
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="space-y-4 lg:col-span-5">
+              <h2 className="font-display text-[26px] font-semibold tracking-[-0.03em] text-[#111114]">
+                Por que construímos sistemas do zero
+              </h2>
+              <p className="text-[14px] font-medium text-[#274060]">
+                Base operacional: {contact.location}
+              </p>
+            </div>
+            <div className="space-y-4 text-[15.5px] leading-relaxed text-[#52525B] lg:col-span-7">
+              <p>
+                Empresas crescem criando rotinas próprias — seja no check-in de uma oficina, no controle de validade por lote no varejo, na transmissão direta para SEFAZ ou na gestão clínica odontológica. Quando crescem, ferramentas genéricas passam a cobrar caro por cada adaptação e multiplicam planilhas paralelas.
+              </p>
+              <p>
+                Nosso trabalho é transformar essas rotinas em software proprietário, rápido e auditável. Além de construir projetos sob encomenda, mantemos seis plataformas verticais próprias que colocam nossa engenharia à prova diariamente.
+              </p>
+            </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-5 text-[15.5px] text-[#A1A1AA] leading-[1.7]">
-            <p>
-              Quando um sistema genérico não acompanha a regra real de uma oficina, loja, clínica ou restaurante, a equipe cria controles paralelos em planilhas, papel e mensagens soltas no WhatsApp.
-            </p>
-            <p>
-              Construímos nossos seis produtos verticais — TorqueOS, MesaGo, Emittee, Retail-OS, BarberCRM e SynDent — observando esses fluxos de perto, modelando banco de dados, filas, emissão fiscal e atendimento em uma base única e rastreável.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 sm:py-24 border-b border-white/[0.08] bg-[#0C0C0E]">
-        <div className="mx-auto max-w-editorial px-5 sm:px-8 space-y-10">
-          <div className="max-w-2xl">
-            <h2 className="text-[clamp(1.65rem,3vw,2.4rem)] font-semibold tracking-[-0.03em] text-[#EDEDEF]">
-              Quatro compromissos em cada repositório.
-            </h2>
-          </div>
-
-          <div className="border-t border-white/[0.08] divide-y divide-white/[0.08] border-b">
-            {principles.map((item) => (
-              <div
-                key={item.title}
-                className="py-6 sm:py-8 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-8 items-baseline"
-              >
-                <h3 className="lg:col-span-5 text-[18px] font-medium text-[#EDEDEF]">
-                  {item.title}
-                </h3>
-                <p className="lg:col-span-7 text-[14.5px] text-[#A1A1AA] leading-relaxed">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="py-16 sm:py-24">
-        <div className="mx-auto max-w-editorial px-5 sm:px-8 space-y-10">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-            <h2 className="text-[24px] font-semibold tracking-[-0.025em] text-[#EDEDEF]">
-              Produtos
+          <div className="border-t border-[#111114]/[0.11] pt-14 space-y-8">
+            <h2 className="font-display text-[26px] font-semibold tracking-[-0.03em] text-[#111114]">
+              Princípios de trabalho
             </h2>
 
-            <Link
-              href="/contato"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#EDEDEF] hover:bg-white text-[#0A0A0B] text-[13.5px] font-medium transition-colors self-start sm:self-auto"
-            >
-              <span>Entrar em contato</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-px bg-white/[0.08] border border-white/[0.08] rounded-xl overflow-hidden">
-            {saasProducts.map((product) => (
-              <Link
-                key={product.slug}
-                href={`/produtos/${product.slug}`}
-                className="bg-[#111113] hover:bg-[#16161A] p-5 flex items-center justify-between gap-3 transition-colors"
-              >
-                <div>
-                  <div className="text-[15px] font-medium text-[#EDEDEF]">
-                    {product.name}
-                  </div>
-                  <div className="text-[12.5px] text-[#71717A]">{product.category}</div>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {principles.map((item) => (
+                <div key={item.title} className="surface-card rounded-2xl p-6 sm:p-8 space-y-2.5">
+                  <h3 className="font-display text-[19px] font-semibold tracking-[-0.02em] text-[#111114]">
+                    {item.title}
+                  </h3>
+                  <p className="text-[14.5px] leading-relaxed text-[#52525B]">
+                    {item.description}
+                  </p>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-[#71717A] shrink-0" aria-hidden="true" />
-              </Link>
-            ))}
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            <Link href="/contato" className="group btn-pill-primary px-6 py-3">
+              <span>Iniciar conversa técnica</span>
+              <ArrowUpRight className="h-4 w-4 arrow-nudge" aria-hidden="true" />
+            </Link>
+            <Link href="/produtos" className="btn-pill-secondary px-5 py-3">
+              Conhecer sistemas próprios
+            </Link>
           </div>
         </div>
       </section>

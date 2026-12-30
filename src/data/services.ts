@@ -1,90 +1,52 @@
-export interface CoreSolution {
+export interface CustomServiceFront {
   title: string;
   description: string;
   deliverables: string[];
 }
 
-export const coreSolutions: CoreSolution[] = [
+export const customServiceFronts: CustomServiceFront[] = [
   {
-    title: "ERPs e Backoffices Sob Medida",
+    title: "Software sob encomenda ponta a ponta",
     description:
-      "Sistemas de gestão construídos a partir da regra real da sua empresa quando planilhas e ERPs genéricos viram gargalo.",
+      "Do diagnóstico da operação à entrega do código-fonte proprietário: sistemas desenhados especificamente para fluxos que nenhum software genérico resolve sem gambiarra.",
     deliverables: [
-      "Ordens de serviço, check-in e pátio",
-      "Controle de estoque, lotes e compras",
-      "Financeiro, DRE e fechamento de caixa",
-      "Controle de permissões e auditoria",
+      "Levantamento com equipe de campo, caixa e gestão",
+      "Schema relacional e protótipo navegável aprovados antes da codificação",
+      "Web responsiva, PDV e cliente desktop Electron quando necessário",
+      "Repositório em TypeScript estrito pertencente à sua empresa",
     ],
   },
   {
-    title: "Plataformas SaaS Multi-Tenant",
+    title: "Sistemas internos e modernização de legados",
     description:
-      "Produtos digitais projetados desde o schema do banco para atender múltiplos clientes com planos e separação real de dados.",
+      "Substituição segura de planilhas críticas, sistemas desktop antigos e rotinas desconectadas sem interromper o atendimento diário da empresa.",
     deliverables: [
-      "Isolamento por tenantId ou RLS no PostgreSQL",
-      "Assinaturas recorrentes e portais Stripe",
-      "Fluxos de cadastro e gestão de licenças",
-      "Painel administrativo e telemetria",
+      "Migração estruturada e higienização da base histórica",
+      "Controle de permissões por perfil (RBAC) e trilha de auditoria",
+      "Painéis operacionais rápidos e exportação estruturada",
+      "Transição paralela validada antes do desligamento do legado",
     ],
   },
   {
-    title: "Integrações Fiscais e WhatsApp",
+    title: "Motores fiscais e integrações críticas",
     description:
-      "Conexão direta com SEFAZ, gateways de pagamento e mensageria sem depender de camadas frágeis de terceiros.",
+      "Conexão direta com SEFAZ, bancos, meios de pagamento e APIs externas sem depender de conectores frágeis ou taxas por documento.",
     deliverables: [
-      "NF-e (55) e NFC-e (65) com certificado A1",
-      "Assinatura XMLDSig e geração de DANFE",
-      "Evolution API para disparos e webhooks",
-      "Gateways Stripe e conciliação automática",
+      "Transmissão NF-e 55 e NFC-e 65 via mTLS com certificado A1",
+      "Assinatura XMLDSig nativa e criptografia AES-256-GCM",
+      "Cobrança recorrente e split de pagamento via Stripe",
+      "Webhooks e notificações transacionais com fila BullMQ",
     ],
   },
   {
-    title: "Filas, Workers e Automação",
+    title: "Evolução contínua dedicada",
     description:
-      "Processamento em segundo plano para importações pesadas, backups e notificações sem travar quem opera a tela.",
+      "Acompanhamento técnico recorrente diretamente com os engenheiros que arquitetaram o sistema, mantendo entregas previsíveis conforme a operação cresce.",
     deliverables: [
-      "Filas distribuídas com BullMQ e Redis",
-      "Importação de XML em background",
-      "Reprocessamento automático com backoff",
-      "Aplicativos desktop Electron para balcão",
+      "Ciclos contínuos de novos módulos e melhorias de fluxo",
+      "Backups automatizados e monitoramento de infraestrutura",
+      "Refinamento de performance em consultas e filas assíncronas",
+      "Suporte técnico sem fila de triagem genérica",
     ],
-  },
-];
-
-export interface ProcessStep {
-  number: string;
-  title: string;
-  summary: string;
-  description: string;
-}
-
-export const processSteps: ProcessStep[] = [
-  {
-    number: "1",
-    title: "Diagnóstico da Operação",
-    summary: "Regra real antes de desenhar telas.",
-    description:
-      "Mapeamos gargalos, fluxos financeiros, exceções de campo e planilhas paralelas diretamente com quem opera.",
-  },
-  {
-    number: "2",
-    title: "Arquitetura e Modelagem",
-    summary: "Dados e contratos definidos.",
-    description:
-      "Desenhamos o schema relacional, isolamento de dados, permissões e integrações antes de escrever código final.",
-  },
-  {
-    number: "3",
-    title: "Desenvolvimento Incremental",
-    summary: "Entregas testáveis por módulo.",
-    description:
-      "Construção contínua em TypeScript estrito, com homologação validada etapa por etapa na rotina da empresa.",
-  },
-  {
-    number: "4",
-    title: "Implantação e Acompanhamento",
-    summary: "Evolução junto com o negócio.",
-    description:
-      "Publicação monitorada, backups automatizados e evolução direta com os engenheiros que conhecem o sistema.",
   },
 ];

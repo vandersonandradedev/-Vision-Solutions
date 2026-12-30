@@ -1,230 +1,208 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check } from "lucide-react";
 import { getProductBySlug, saasProducts } from "@/data/saas-products";
 import { ProductVisual } from "@/components/products/product-visual";
 
-interface ProductPageProps {
+interface ProductDetailPageProps {
   params: Promise<{ slug: string }>;
 }
 
 export function generateStaticParams() {
-  return saasProducts.map((product) => ({
-    slug: product.slug,
-  }));
+  return saasProducts.map((product) => ({ slug: product.slug }));
 }
 
-export async function generateMetadata({ params }: ProductPageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: ProductDetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const product = getProductBySlug(slug);
-
   if (!product) {
-    return {
-      title: "Produto não encontrado",
-    };
+    return { title: "Sistema não encontrado" };
   }
-
   return {
-    title: `${product.name} — ${product.category}`,
+    title: product.name,
     description: product.oneLiner,
   };
 }
 
-export default async function ProductDetailPage({ params }: ProductPageProps) {
+export default async function ProductDetailPage({ params }: ProductDetailPageProps) {
   const { slug } = await params;
-  const product = getProductBySlug(slug);
+  const currentIndex = saasProducts.findIndex((p) => p.slug === slug);
+  const product = currentIndex >= 0 ? saasProducts[currentIndex] : undefined;
 
   if (!product) {
     notFound();
   }
 
-  const currentIndex = saasProducts.findIndex((p) => p.slug === product.slug);
   const prevProduct =
     saasProducts[(currentIndex - 1 + saasProducts.length) % saasProducts.length];
   const nextProduct = saasProducts[(currentIndex + 1) % saasProducts.length];
 
   return (
-    <div className="min-h-screen bg-[#0A0A0B] text-[#EDEDEF]">
-      <header className="border-b border-white/[0.08] pt-10 pb-12 sm:pt-16 sm:pb-16">
-        <div className="mx-auto max-w-editorial px-5 sm:px-8 space-y-6">
-          <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-[#71717A]">
-            <Link href="/produtos" className="hover:text-[#EDEDEF] transition-colors">
-              Produtos
-            </Link>
-            <span>/</span>
-            <span className="text-[#A1A1AA]">{product.name}</span>
-          </div>
+    <div className="min-h-screen bg-[#F4F4F1] text-[#111114]">
+      <header className="border-b border-[#111114]/[0.11] px-5 pt-12 pb-12 sm:px-8 sm:pt-16 sm:pb-16">
+        <div className="mx-auto max-w-editorial space-y-6">
+          <Link
+            href="/produtos"
+            className="pressable inline-flex items-center gap-2 text-[13.5px] font-medium text-[#52525B] hover:text-[#111114]"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Todos os sistemas</span>
+          </Link>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-            <div className="lg:col-span-8 space-y-4">
-              <div className="flex flex-wrap items-center gap-3 text-[13px] text-[#A1A1AA]">
-                <span>{product.category}</span>
-                <span className="text-[#71717A]">{product.architecture}</span>
+          <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-3xl space-y-3">
+              <div className="text-[14px] font-medium text-[#274060]">
+                {product.category}
               </div>
-
-              <h1 className="text-[clamp(2.2rem,4.5vw,3.75rem)] font-semibold tracking-[-0.035em] text-[#EDEDEF] leading-[1.04]">
+              <h1 className="font-display text-[38px] font-semibold leading-[1.03] tracking-[-0.04em] text-[#111114] sm:text-[56px]">
                 {product.name}
               </h1>
-
-              <p className="text-[16px] sm:text-[19px] text-[#A1A1AA] leading-[1.55] max-w-2xl">
+              <p className="text-[16.5px] leading-relaxed text-[#52525B] sm:text-[18px]">
                 {product.oneLiner}
               </p>
             </div>
 
-            <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-2.5 lg:items-end">
+            <div className="flex flex-wrap items-center gap-3">
               <Link
-                href={`/contato?interesse=${product.slug}`}
-                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-[#EDEDEF] hover:bg-white text-[#0A0A0B] text-[13.5px] font-medium transition-colors w-full sm:w-auto lg:w-full"
+                href={`/contato?assunto=${product.slug}`}
+                className="group btn-pill-primary px-6 py-3"
               >
-                <span>Solicitar demonstração</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/produtos"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-md border border-white/[0.12] hover:border-white/[0.24] text-[#A1A1AA] hover:text-[#EDEDEF] text-[13px] transition-colors w-full sm:w-auto lg:w-full"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Todos os produtos</span>
+                <span>Solicitar projeto ou demonstração</span>
+                <ArrowUpRight className="h-4 w-4 arrow-nudge" aria-hidden="true" />
               </Link>
             </div>
           </div>
         </div>
       </header>
 
-      <section className="py-10 sm:py-14 border-b border-white/[0.08] bg-[#0C0C0E]">
-        <div className="mx-auto max-w-editorial px-5 sm:px-8">
-          <ProductVisual product={product} priority />
-        </div>
-      </section>
+      <section className="px-5 py-12 sm:px-8 sm:py-16">
+        <div className="mx-auto max-w-editorial space-y-14">
+          <div className="surface-card rounded-2xl p-4 sm:p-6">
+            <ProductVisual product={product} priority />
+          </div>
 
-      <section className="py-16 sm:py-24 border-b border-white/[0.08]">
-        <div className="mx-auto max-w-editorial px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-          <div className="lg:col-span-7 space-y-10">
-            <div className="space-y-3">
-              <h2 className="text-[13px] font-medium text-[#71717A]">
-                Visão geral do sistema
-              </h2>
-              <p className="text-[15.5px] sm:text-[16.5px] text-[#EDEDEF]/90 leading-[1.7]">
-                {product.description}
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-5 sm:p-6 space-y-2">
-              <div className="text-[13px] font-medium text-[#71717A]">
-                Para quem é indicado
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-7">
+              <div className="space-y-3">
+                <h2 className="font-display text-[24px] font-semibold tracking-[-0.03em] text-[#111114]">
+                  Visão da operação
+                </h2>
+                <p className="text-[15.5px] leading-relaxed text-[#52525B]">
+                  {product.description}
+                </p>
               </div>
-              <p className="text-[14.5px] text-[#A1A1AA] leading-relaxed">
-                {product.audience}
-              </p>
+
+              <div className="space-y-3 border-t border-[#111114]/[0.11] pt-6">
+                <h3 className="text-[15px] font-semibold text-[#111114]">
+                  Para quem foi desenhado
+                </h3>
+                <p className="text-[15px] leading-relaxed text-[#52525B]">
+                  {product.audience}
+                </p>
+              </div>
+
+              <div className="space-y-4 border-t border-[#111114]/[0.11] pt-6">
+                <h3 className="font-display text-[20px] font-semibold tracking-[-0.02em] text-[#111114]">
+                  Destaques de engenharia
+                </h3>
+                <ul className="space-y-3">
+                  {product.highlights.map((highlight) => (
+                    <li key={highlight} className="flex items-start gap-3 text-[14.5px] text-[#52525B]">
+                      <Check
+                        className="mt-1 h-4 w-4 shrink-0 text-[#274060]"
+                        aria-hidden="true"
+                      />
+                      <span className="leading-relaxed">{highlight}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
 
-            <div className="space-y-4">
-              <h2 className="text-[13px] font-medium text-[#71717A]">
-                Como funciona na prática
-              </h2>
-              <div className="border-t border-white/[0.08] divide-y divide-white/[0.08] border-b">
-                {product.highlights.map((item) => (
-                  <p
-                    key={item}
-                    className="py-4 text-[14.5px] text-[#A1A1AA] leading-relaxed"
-                  >
-                    {item}
+            <aside className="space-y-6 lg:col-span-5">
+              <div className="surface-card rounded-2xl p-6 space-y-5">
+                <div className="space-y-1 border-b border-[#111114]/[0.09] pb-4">
+                  <h3 className="text-[14px] font-semibold text-[#111114]">Arquitetura</h3>
+                  <p className="font-technical text-[13px] text-[#274060]">
+                    {product.architecture}
                   </p>
-                ))}
+                </div>
+
+                <div className="space-y-3">
+                  <h3 className="text-[14px] font-semibold text-[#111114]">
+                    Módulos incluídos
+                  </h3>
+                  <ul className="divide-y divide-[#111114]/[0.08] border-t border-b border-[#111114]/[0.08]">
+                    {product.modules.map((mod) => (
+                      <li key={mod} className="py-2.5 text-[14px] text-[#52525B]">
+                        {mod}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="space-y-2.5">
+                  <h3 className="text-[14px] font-semibold text-[#111114]">
+                    Stack utilizada
+                  </h3>
+                  <div className="flex flex-wrap gap-1.5">
+                    {product.stack.map((tech) => (
+                      <span
+                        key={tech}
+                        className="font-technical rounded-md border border-[#111114]/[0.11] bg-[#F4F4F1] px-2.5 py-1 text-[11.5px] text-[#111114]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
+            </aside>
           </div>
 
-          <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-6 space-y-4">
-              <h2 className="text-[13px] font-medium text-[#71717A]">
-                Módulos operacionais
-              </h2>
-              <ul className="divide-y divide-white/[0.06]">
-                {product.modules.map((mod) => (
-                  <li key={mod} className="py-2.5 text-[14px] text-[#EDEDEF]/90">
-                    {mod}
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-6 space-y-4">
-              <h2 className="text-[13px] font-medium text-[#71717A]">
-                Stack e arquitetura
-              </h2>
-              <div className="text-[13.5px] text-[#A1A1AA]">
-                {product.architecture}
-              </div>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {product.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-1 rounded border border-white/[0.08] bg-[#0A0A0B] font-technical text-[11.5px] text-[#EDEDEF]"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="rounded-xl border border-white/[0.08] bg-[#111113] p-6 space-y-4">
-              <h2 className="text-[14px] font-medium text-[#EDEDEF]">
-                Apresentação técnica
-              </h2>
-              <p className="text-[13.5px] text-[#A1A1AA] leading-relaxed">
-                Quer agendar uma demonstração ou avaliar a implantação na sua empresa?
-              </p>
+          <nav
+            aria-label="Navegação entre sistemas"
+            className="grid grid-cols-1 gap-4 border-t border-[#111114]/[0.11] pt-10 sm:grid-cols-2"
+          >
+            {prevProduct && (
               <Link
-                href={`/contato?interesse=${product.slug}`}
-                className="inline-flex items-center justify-center gap-2 w-full py-2.5 rounded-md bg-[#EDEDEF] hover:bg-white text-[#0A0A0B] text-[13.5px] font-medium transition-colors"
+                href={`/produtos/${prevProduct.slug}`}
+                className="surface-card surface-card-interactive flex items-center justify-between rounded-xl p-5"
               >
-                <span>Conversar sobre o {product.name}</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <div className="space-y-1">
+                  <span className="inline-flex items-center gap-1.5 text-[12.5px] text-[#63636D]">
+                    <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+                    Sistema anterior
+                  </span>
+                  <div className="font-display text-[19px] font-semibold text-[#111114]">
+                    {prevProduct.name}
+                  </div>
+                </div>
               </Link>
-            </div>
-          </div>
+            )}
+
+            {nextProduct && (
+              <Link
+                href={`/produtos/${nextProduct.slug}`}
+                className="surface-card surface-card-interactive flex items-center justify-between rounded-xl p-5 sm:text-right sm:flex-row-reverse"
+              >
+                <div className="space-y-1">
+                  <span className="inline-flex items-center gap-1.5 text-[12.5px] text-[#63636D] sm:justify-end">
+                    Próximo sistema
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <div className="font-display text-[19px] font-semibold text-[#111114]">
+                    {nextProduct.name}
+                  </div>
+                </div>
+              </Link>
+            )}
+          </nav>
         </div>
       </section>
-
-      {prevProduct && nextProduct && (
-        <section className="py-10 sm:py-12">
-          <div className="mx-auto max-w-editorial px-5 sm:px-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <Link
-              href={`/produtos/${prevProduct.slug}`}
-              className="group rounded-xl border border-white/[0.08] bg-[#111113] hover:border-white/[0.2] p-5 flex items-center justify-between gap-4 transition-colors"
-            >
-              <div className="space-y-1">
-                <span className="text-[12px] text-[#71717A] flex items-center gap-1.5">
-                  <ArrowLeft className="w-3 h-3" aria-hidden="true" />
-                  Anterior
-                </span>
-                <div className="text-[16px] font-medium text-[#EDEDEF]">
-                  {prevProduct.name}
-                </div>
-                <div className="text-[12.5px] text-[#71717A]">{prevProduct.category}</div>
-              </div>
-            </Link>
-
-            <Link
-              href={`/produtos/${nextProduct.slug}`}
-              className="group rounded-xl border border-white/[0.08] bg-[#111113] hover:border-white/[0.2] p-5 flex items-center justify-between gap-4 text-right sm:flex-row-reverse transition-colors"
-            >
-              <div className="space-y-1">
-                <span className="text-[12px] text-[#71717A] inline-flex items-center gap-1.5">
-                  Próximo
-                  <ArrowRight className="w-3 h-3" aria-hidden="true" />
-                </span>
-                <div className="text-[16px] font-medium text-[#EDEDEF]">
-                  {nextProduct.name}
-                </div>
-                <div className="text-[12.5px] text-[#71717A]">{nextProduct.category}</div>
-              </div>
-            </Link>
-          </div>
-        </section>
-      )}
     </div>
   );
 }

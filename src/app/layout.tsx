@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { MotionHud, MotionProvider } from "@/components/layout/motion-controller";
+import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { Navbar } from "@/components/layout/navbar";
-import { Footer } from "@/components/layout/footer";
+import { RouteFooter } from "@/components/layout/route-footer";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -17,15 +19,15 @@ const geistMono = Geist_Mono({
 });
 
 const siteUrl = "https://visionsolutions.com.br";
-const title = "Vision Solutions — Engenharia de Software e SaaS Verticais";
+const title = "Vision Solutions | Software Sob Encomenda e Engenharia de Sistemas";
 const description =
-  "Construímos plataformas SaaS próprias e sistemas sob medida para empresas que superaram planilhas e softwares genéricos.";
+  "Projetamos e construímos software sob encomenda, sistemas internos proprietários e integrações fiscais SEFAZ para operações reais.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     default: title,
-    template: "%s — Vision Solutions",
+    template: "%s | Vision Solutions",
   },
   description,
   icons: {
@@ -55,7 +57,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0B",
+  themeColor: "#F4F4F1",
   width: "device-width",
   initialScale: 1,
 };
@@ -76,22 +78,30 @@ const organizationJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="bg-[#0A0A0B] text-[#EDEDEF] font-sans antialiased overflow-x-hidden">
+    <html
+      lang="pt-BR"
+      data-motion="full"
+      className={`${geistSans.variable} ${geistMono.variable}`}
+    >
+      <body className="bg-[#F4F4F1] text-[#111114] font-sans antialiased overflow-x-clip">
         <script
           type="application/ld+json"
           // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
         />
-        <a
-          href="#conteudo"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#17171A] focus:text-[#EDEDEF] focus:border focus:border-white/30"
-        >
-          Ir para o conteúdo
-        </a>
-        <Navbar />
-        <main id="conteudo">{children}</main>
-        <Footer />
+        <MotionProvider>
+          <SmoothScroll />
+          <a
+            href="#conteudo"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-full focus:bg-[#111114] focus:text-[#F4F4F1]"
+          >
+            Ir para o conteúdo
+          </a>
+          <Navbar />
+          <main id="conteudo">{children}</main>
+          <RouteFooter />
+          <MotionHud />
+        </MotionProvider>
       </body>
     </html>
   );

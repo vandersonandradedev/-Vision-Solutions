@@ -3,87 +3,277 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
-  --bg-base: #0A0A0B;
-  --bg-surface: #111113;
-  --bg-elevated: #17171A;
-  --border-hairline: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text-primary: #EDEDEF;
-  --text-secondary: #A1A1AA;
-  --text-tertiary: #71717A;
-}
-
-* {
-  box-sizing: border-box;
+  --bg-canvas: #f4f4f1;
+  --bg-surface: #eaeae5;
+  --bg-elevated: #ffffff;
+  --ink-primary: #111114;
+  --ink-secondary: #52525b;
+  --ink-muted: #63636d;
+  --accent-steel: #274060;
+  --border-hairline: rgba(17, 17, 20, 0.11);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 html {
-  scroll-behavior: smooth;
-  background-color: #0A0A0B;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-feature-settings: "ss01" on, "cv02" on;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 body {
-  background-color: #0A0A0B;
-  color: #EDEDEF;
-  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-:focus-visible {
-  outline: 2px solid rgba(237, 237, 239, 0.75);
-  outline-offset: 3px;
-  border-radius: 4px;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  overflow-x: clip;
 }
 
 ::selection {
-  background-color: rgba(255, 255, 255, 0.16);
-  color: #EDEDEF;
+  background-color: #111114;
+  color: #f4f4f1;
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0A0A0B;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #202026;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #2E2E36;
+:focus-visible {
+  outline: 2px solid var(--accent-steel);
+  outline-offset: 3px;
 }
 
 .font-technical {
-  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-feature-settings: "tnum" 1, "zero" 1;
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
 }
 
-@media screen and (max-width: 767px) {
-  input,
-  textarea,
-  select {
-    font-size: 16px !important;
+.hairline-border {
+  border-color: var(--border-hairline);
+}
+
+.studio-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+  opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.navbar-shell {
+  transition-property: background-color, border-color, box-shadow;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.navbar-shell[data-scrolled="false"] {
+  background-color: rgba(244, 244, 241, 0.72);
+  border-bottom-color: transparent;
+}
+
+.navbar-shell[data-scrolled="true"] {
+  background-color: rgba(244, 244, 241, 0.92);
+  border-bottom-color: rgba(17, 17, 20, 0.1);
+  box-shadow: 0 6px 24px -16px rgba(17, 17, 20, 0.22);
+}
+
+.magnetic-wrap {
+  display: inline-flex;
+  transition-property: transform;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.btn-pill-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--ink-primary);
+  color: #f4f4f1;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition-property: transform, background-color, opacity;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.btn-pill-primary:active {
+  transform: scale(0.97);
+}
+
+.btn-pill-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(17, 17, 20, 0.16);
+  background-color: rgba(255, 255, 255, 0.78);
+  color: var(--ink-primary);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition-property: transform, background-color, border-color;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.btn-pill-secondary:active {
+  transform: scale(0.97);
+}
+
+.pressable {
+  transition-property: transform, background-color, border-color, color, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+.surface-card {
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-elevated);
+  transition-property: border-color, background-color, transform;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.arrow-nudge {
+  transition-property: transform;
+  transition-duration: 200ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition-property: transform;
+  transition-duration: 220ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.dock-status-pill {
+  transition-property: color, border-color, background-color;
+  transition-duration: 260ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.dock-status-pill[data-docked="true"] {
+  border-color: rgba(39, 64, 96, 0.45);
+  background-color: rgba(255, 255, 255, 0.92);
+  color: #274060;
+}
+
+@keyframes scrollLineCue {
+  0%,
+  100% {
+    transform: scaleY(0.4);
+    opacity: 0.45;
   }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.scroll-line-cue {
+  transform-origin: top center;
+  animation: scrollLineCue 2.2s var(--ease-in-out) infinite;
+}
+
+@keyframes panelSwapIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.panel-swap-enter {
+  animation-name: panelSwapIn;
+  animation-duration: 220ms;
+  animation-timing-function: var(--ease-out);
+  animation-fill-mode: both;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-pill-primary:hover {
+    background-color: #274060;
+    transform: translate3d(0, -1px, 0);
+  }
+
+  .btn-pill-secondary:hover {
+    background-color: #ffffff;
+    border-color: rgba(17, 17, 20, 0.34);
+    transform: translate3d(0, -1px, 0);
+  }
+
+  .group:hover .arrow-nudge {
+    transform: translate3d(2px, -2px, 0);
+  }
+
+  .nav-underline:hover::after,
+  .nav-underline[data-active="true"]::after {
+    transform: scaleX(1);
+  }
+
+  .surface-card-interactive:hover {
+    border-color: rgba(17, 17, 20, 0.28);
+    transform: translate3d(0, -2px, 0);
+  }
+}
+
+.mobile-drawer-panel {
+  transition-property: opacity, transform, visibility;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-drawer);
+}
+
+.mobile-drawer-panel[data-open="false"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, -8px, 0) scale(0.985);
+}
+
+.mobile-drawer-panel[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+html[data-motion="paused"] .btn-pill-primary,
+html[data-motion="paused"] .btn-pill-secondary,
+html[data-motion="paused"] .pressable,
+html[data-motion="paused"] .surface-card,
+html[data-motion="paused"] .arrow-nudge,
+html[data-motion="paused"] .nav-underline::after,
+html[data-motion="paused"] .mobile-drawer-panel,
+html[data-motion="paused"] .magnetic-wrap,
+html[data-motion="paused"] .navbar-shell,
+html[data-motion="paused"] .dock-status-pill {
+  transition-duration: 1ms;
+}
+
+html[data-motion="paused"] .panel-swap-enter,
+html[data-motion="paused"] .scroll-line-cue {
+  animation: none;
 }

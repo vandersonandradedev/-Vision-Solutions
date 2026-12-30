@@ -5,20 +5,26 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        canvas: "#0A0A0B",
+        canvas: "#F4F4F1",
         surface: {
-          DEFAULT: "#111113",
-          elevated: "#17171A",
-          subtle: "#0E0E10",
+          DEFAULT: "#EAEAE5",
+          elevated: "#FFFFFF",
+          dark: "#111114",
         },
         ink: {
-          DEFAULT: "#EDEDEF",
-          secondary: "#A1A1AA",
-          tertiary: "#71717A",
-          muted: "#52525B",
+          DEFAULT: "#111114",
+          secondary: "#52525B",
+          muted: "#63636D",
         },
+        steel: "#274060",
       },
       fontFamily: {
+        display: [
+          "var(--font-geist-sans)",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "sans-serif",
+        ],
         sans: [
           "var(--font-geist-sans)",
           "-apple-system",
@@ -36,18 +42,18 @@ const config: Config = {
         ],
       },
       maxWidth: {
-        editorial: "1240px",
+        editorial: "1280px",
       },
       borderRadius: {
         sm: "4px",
         DEFAULT: "6px",
-        md: "8px",
-        lg: "10px",
-        xl: "14px",
-        "2xl": "18px",
+        md: "10px",
+        lg: "14px",
+        xl: "20px",
+        "2xl": "26px",
       },
       transitionTimingFunction: {
-        system: "cubic-bezier(0.22, 1, 0.36, 1)",
+        system: "cubic-bezier(0.23, 1, 0.32, 1)",
       },
     },
   },

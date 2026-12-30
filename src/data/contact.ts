@@ -1,13 +1,11 @@
 /**
- * PLACEHOLDER — substitua pelos dados reais da Vision Solutions.
- * Nenhum destes valores deve ir para produção sem revisão.
- * Centralizado aqui para que navbar, footer e a página de contato
- * leiam sempre da mesma fonte (evita hardcode divergente).
+ * Contatos reais (e-mail e WhatsApp) configurados para a Vision Solutions.
+ * Links em `social` permanecem de exemplo para revisão antes de publicar.
  */
 export const contact = {
-  email: "contato@visionsolutions.com.br",
-  phone: "+55 (00) 00000-0000",
-  whatsapp: "https://wa.me/5500000000000",
+  email: "VandersonAndrade_Dev@outlook.com",
+  phone: "+55 98 8919-8146",
+  whatsapp: "https://wa.me/559889198146",
   location: "São Luís, MA — Brasil",
   social: {
     linkedin: "https://linkedin.com/company/vision-solutions",

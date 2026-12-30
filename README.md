@@ -1,15 +1,16 @@
 # Vision Solutions
 
-Site institucional e portfólio de produtos da **Vision Solutions** — software house e estúdio de SaaS verticais em São Luís, MA.
+Site institucional da **Vision Solutions** — engenharia de software sob encomenda e sistemas verticais em São Luís, MA.
 
 ## Stack
 
-- **Framework:** Next.js 15 (App Router) + React 19 + TypeScript strict
-- **Estilo:** Tailwind CSS 3.4 + paleta escura neutra (`#0A0A0B`, `#111113`, `#17171A`, `#EDEDEF`)
-- **Tipografia:** `Geist` e `Geist_Mono` via `next/font/google`
-- **Movimento:** Framer Motion com suporte a `prefers-reduced-motion`
+- **Framework:** Next.js 15 (App Router) + React 19 + TypeScript estrito
+- **Cena 3D & Coreografia:** Three.js (`RoomEnvironment`, `RoundedBoxGeometry`, PBR studio lighting) + GSAP (`ScrollTrigger`) + Lenis
+- **Estilo:** Tailwind CSS 3.4 + paleta arquitetônica clara (`#F4F4F1`, `#EAEAE5`, `#111114`, `#274060`)
+- **Tipografia:** `Plus Jakarta Sans`, `Geist` e `Geist_Mono` via `next/font/google`
+- **Acessibilidade:** Fallback estático automático e desativação de timelines sob `prefers-reduced-motion: reduce`
 
-## Produtos (`src/data/saas-products.ts`)
+## Sistemas Próprios (`src/data/saas-products.ts`)
 
 1. **TorqueOS** (`/produtos/torqueos`) — ERP Automotivo
 2. **MesaGo** (`/produtos/mesago`) — Gestão para Restaurantes e Gastronomia
@@ -20,13 +21,13 @@ Site institucional e portfólio de produtos da **Vision Solutions** — software
 
 ## Rotas Principais
 
-- `/` — Home (Hero com TorqueOS, showcase interativo dos 6 produtos, etapas de trabalho, arquitetura por camadas, serviços sob medida e contato)
-- `/produtos` — Índice completo dos 6 produtos
-- `/produtos/[slug]` — Detalhes estáticos (`generateStaticParams`) para cada produto
-- `/servicos` — Engenharia sob medida e etapas de trabalho
-- `/tecnologia` — Arquitetura em 5 camadas e padrões de código
-- `/sobre` — Posicionamento e princípios
-- `/contato` — Formulário com suporte a `?interesse=[slug]` e canais diretos (`src/data/contact.ts`)
+- `/` — Experiência contínua 3D focada em software sob encomenda (pouso do Monólito Vision sobre o nome, viagem pelas camadas flutuantes e acoplamento no pires 3D do rodapé)
+- `/produtos` — Catálogo filtrável dos 6 sistemas próprios
+- `/produtos/[slug]` — Páginas estáticas (`generateStaticParams`) para cada sistema
+- `/servicos` — Engenharia sob encomenda e fluxo de entregas
+- `/tecnologia` — Arquitetura em 5 camadas e stack real
+- `/sobre` — Posicionamento e princípios de engenharia
+- `/contato` — Formulário com suporte a `?assunto=[slug]` e canais diretos (`src/data/contact.ts`)
 
 ## Desenvolvimento
 
