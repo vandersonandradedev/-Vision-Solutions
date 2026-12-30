@@ -238,6 +238,126 @@ body {
     border-color: rgba(17, 17, 20, 0.28);
     transform: translate3d(0, -2px, 0);
   }
+
+  .mesago-split-root[data-open="false"]:hover .mesago-split-leaf-left {
+    transform: translate3d(-3%, 0, 0);
+  }
+
+  .mesago-split-root[data-open="false"]:hover .mesago-split-leaf-right {
+    transform: translate3d(3%, 0, 0);
+  }
+
+  .mesago-split-root[data-open="false"]:hover .mesago-split-pill {
+    background-color: #ffffff;
+    transform: scale(1.03);
+  }
+}
+
+.mesago-split-leaf-left,
+.mesago-split-leaf-right {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    transform 280ms var(--ease-out),
+    opacity 280ms var(--ease-out),
+    visibility 0ms linear 0ms;
+}
+
+.mesago-split-root[data-open="true"] .mesago-split-leaf-left {
+  transform: translate3d(-102%, 0, 0);
+  opacity: 0.92;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 420ms var(--ease-out),
+    opacity 420ms var(--ease-out),
+    visibility 0ms linear 420ms;
+}
+
+.mesago-split-root[data-open="true"] .mesago-split-leaf-right {
+  transform: translate3d(102%, 0, 0);
+  opacity: 0.92;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 420ms var(--ease-out),
+    opacity 420ms var(--ease-out),
+    visibility 0ms linear 420ms;
+}
+
+.mesago-split-stage {
+  transform: scale(0.95);
+  opacity: 0.28;
+  transition:
+    transform 260ms var(--ease-out),
+    opacity 260ms var(--ease-out);
+}
+
+.mesago-split-stage[data-open="true"] {
+  transform: scale(1);
+  opacity: 1;
+  transition:
+    transform 420ms var(--ease-out),
+    opacity 360ms var(--ease-out);
+}
+
+.mesago-screen-focus {
+  transform-origin: center center;
+  transition-property: transform;
+  transition-duration: 340ms;
+  transition-timing-function: var(--ease-out);
+}
+
+.mesago-split-trigger {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 220ms var(--ease-out),
+    visibility 0ms linear 0ms;
+}
+
+.mesago-split-trigger[data-open="true"] {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(0.94);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    visibility 0ms linear 180ms;
+}
+
+.mesago-split-trigger:focus-visible .mesago-split-pill {
+  outline: 2px solid #9fb8d8;
+  outline-offset: 3px;
+}
+
+.mesago-split-controls {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 6px, 0);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out),
+    visibility 0ms linear 180ms;
+}
+
+.mesago-split-controls[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 260ms var(--ease-out) 120ms,
+    transform 260ms var(--ease-out) 120ms,
+    visibility 0ms linear 0ms;
+}
+
+.mesago-split-controls[data-open="true"] .mesago-split-interactive {
+  pointer-events: auto;
 }
 
 .mobile-drawer-panel {
@@ -269,8 +389,16 @@ html[data-motion="paused"] .nav-underline::after,
 html[data-motion="paused"] .mobile-drawer-panel,
 html[data-motion="paused"] .magnetic-wrap,
 html[data-motion="paused"] .navbar-shell,
-html[data-motion="paused"] .dock-status-pill {
+html[data-motion="paused"] .dock-status-pill,
+html[data-motion="paused"] .mesago-split-leaf-left,
+html[data-motion="paused"] .mesago-split-leaf-right,
+html[data-motion="paused"] .mesago-split-stage,
+html[data-motion="paused"] .mesago-screen-focus,
+html[data-motion="paused"] .mesago-split-trigger,
+html[data-motion="paused"] .mesago-split-controls,
+html[data-motion="paused"] .mesago-split-pill {
   transition-duration: 1ms;
+  transition-delay: 0ms;
 }
 
 html[data-motion="paused"] .panel-swap-enter,

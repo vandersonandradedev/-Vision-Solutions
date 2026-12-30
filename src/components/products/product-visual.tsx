@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { SaasProduct } from "@/data/saas-products";
 import { EmitteeMockup } from "./emittee-mockup";
+import { MesaGoSplitCard } from "./mesago-split-card";
 import { SynDentMockup } from "./syndent-mockup";
 
 interface ProductVisualProps {
@@ -14,6 +15,10 @@ export function ProductVisual({
   compact = false,
   priority = false,
 }: ProductVisualProps) {
+  if (product.slug === "mesago") {
+    return <MesaGoSplitCard compact={compact} priority={priority} />;
+  }
+
   if (product.slug === "emittee") {
     return <EmitteeMockup compact={compact} />;
   }

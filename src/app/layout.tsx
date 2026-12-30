@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { MotionHud, MotionProvider } from "@/components/layout/motion-controller";
+import { MotionProvider } from "@/components/layout/motion-controller";
 import { SmoothScroll } from "@/components/layout/smooth-scroll";
 import { Navbar } from "@/components/layout/navbar";
 import { RouteFooter } from "@/components/layout/route-footer";
@@ -100,7 +100,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Navbar />
           <main id="conteudo">{children}</main>
           <RouteFooter />
-          <MotionHud />
         </MotionProvider>
       </body>
     </html>
