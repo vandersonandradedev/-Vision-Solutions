@@ -7,14 +7,14 @@ import gsap from "gsap";
 import { Flip } from "gsap/Flip";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {
-  Bike,
+  BarChart3,
   ChevronLeft,
   ChevronRight,
   Layers,
   LayoutGrid,
   Maximize2,
+  Megaphone,
   Minimize2,
-  PackageCheck,
   UtensilsCrossed,
   X,
   type LucideIcon,
@@ -24,91 +24,83 @@ import { useMotionSettings } from "@/components/layout/motion-controller";
 gsap.registerPlugin(Flip, ScrollTrigger);
 
 interface MesaGoCardItem {
-  id: "painel" | "inventario" | "mesas" | "entregas";
+  id: "dashboard" | "mesas" | "cardapio" | "marketing";
   label: string;
   subtitle: string;
   tag: string;
   description: string;
   highlights: readonly string[];
   imageSrc: string;
-  imagePosition: string;
-  imageScale: number;
   floatVariant: "a" | "b" | "c" | "d";
   icon: LucideIcon;
 }
 
 const DEFAULT_MESAGO_CARD: MesaGoCardItem = {
-  id: "painel",
-  label: "Painel MesaGo",
-  subtitle: "Visão unificada da operação",
-  tag: "Visão geral",
-  description: "Controle consolidado por unidade com isolamento RLS no PostgreSQL.",
+  id: "dashboard",
+  label: "Dashboard Operacional",
+  subtitle: "Faturamento, pedidos e canais",
+  tag: "Dashboard",
+  description:
+    "Visão diária de receita, ticket médio, tempo médio de cozinha e distribuição por canal.",
   highlights: [
-    "Painel multi-unidade em tempo real",
-    "Isolamento por filial com PostgreSQL RLS",
-    "Fechamento separado por forma de pagamento",
+    "Receita diária dos últimos 7 dias",
+    "Ticket médio e tempo médio de cozinha",
+    "Distribuição entre App próprio, Salão e Delivery",
   ],
-  imageSrc: "/images/mesago-preview.jpg",
-  imagePosition: "50% 50%",
-  imageScale: 1,
+  imageSrc: "/images/mesago-dashboard.png",
   floatVariant: "a",
-  icon: UtensilsCrossed,
+  icon: BarChart3,
 };
 
 const MESAGO_CARDS: readonly MesaGoCardItem[] = [
   DEFAULT_MESAGO_CARD,
   {
-    id: "inventario",
-    label: "Inventário e Estoque",
-    subtitle: "Insumos e CMV em tempo real",
-    tag: "Estoque",
-    description: "Alertas visuais de reposição e baixa automática por ficha técnica.",
-    highlights: [
-      "Alerta de estoque baixo por insumo",
-      "Cálculo contínuo de CMV",
-      "Histórico de entradas e perdas",
-    ],
-    imageSrc: "/images/mesago-preview.jpg",
-    imagePosition: "22% 48%",
-    imageScale: 1.72,
-    floatVariant: "b",
-    icon: PackageCheck,
-  },
-  {
     id: "mesas",
-    label: "Mesas e Reservas",
-    subtitle: "Salão, comandas e Cardápio QR",
+    label: "Mesas e Comandas",
+    subtitle: "Salão e ocupação em tempo real",
     tag: "Salão",
     description:
-      "Mapa visual de mesas ocupadas, reservas do dia e pedidos via QR Code.",
+      "Mapa visual de mesas livres e ocupadas com lançamento de consumo e fechamento de comanda.",
     highlights: [
-      "Cardápio digital com QR por mesa",
-      "Mapa de reservas e status em tempo real",
-      "PDV de balcão e divisão de conta",
+      "Status em tempo real por mesa e lugares",
+      "Lançamento direto de itens na comanda",
+      "Integração com Comanda Mobile e PDV",
     ],
-    imageSrc: "/images/mesago-preview.jpg",
-    imagePosition: "50% 48%",
-    imageScale: 1.78,
-    floatVariant: "c",
+    imageSrc: "/images/mesago-mesas.png",
+    floatVariant: "b",
     icon: LayoutGrid,
   },
   {
-    id: "entregas",
-    label: "Cozinha KDS e Entregas",
-    subtitle: "Preparo, rotas e WhatsApp",
-    tag: "Expedição",
+    id: "cardapio",
+    label: "Gestão de Cardápio",
+    subtitle: "Categorias, adicionais e promoções",
+    tag: "Cardápio",
     description:
-      "Monitor KDS com tempo de preparo, central de motoboys e alertas no WhatsApp.",
+      "Categorias especiais, opcionais, importação de cardápio e promoções do dia com auto-ativação.",
     highlights: [
-      "Monitor KDS com alertas por tempo",
-      "Taxa automática por bairro e fila de motoboys",
-      "Atualizações automáticas via WhatsApp",
+      "Promoções do dia com ativação em um clique",
+      "Adicionais, opcionais e códigos SKU",
+      "Modos de visualização em categorias, menu e tabela",
     ],
-    imageSrc: "/images/mesago-preview.jpg",
-    imagePosition: "78% 48%",
-    imageScale: 1.72,
+    imageSrc: "/images/mesago-cardapio.png",
+    floatVariant: "c",
+    icon: UtensilsCrossed,
+  },
+  {
+    id: "marketing",
+    label: "Marketing WhatsApp",
+    subtitle: "Recuperação automática de clientes",
+    tag: "WhatsApp",
+    description:
+      "Campanhas para reengajar clientes inativos há 15, 30 ou 60 dias com controle LGPD.",
+    highlights: [
+      "Segmentação por dias sem pedido (15, 30 ou 60d)",
+      "Disparo da Promoção do Dia direto no WhatsApp",
+      "Lista de supressão e opt-out conforme LGPD",
+    ],
+    imageSrc: "/images/mesago-marketing.png",
     floatVariant: "d",
-    icon: Bike,
+    icon: Megaphone,
   },
 ];
 
@@ -126,7 +118,6 @@ export function MesaGoSplitCard({
   const [isFlipping, setIsFlipping] = useState(false);
   const [selectedCardId, setSelectedCardId] =
     useState<MesaGoCardItem["id"] | null>(null);
-  const [isModuleZoomed, setIsModuleZoomed] = useState(false);
   const [mounted, setMounted] = useState(false);
 
   const stageRef = useRef<HTMLDivElement>(null);
@@ -143,7 +134,6 @@ export function MesaGoSplitCard({
     if (nextOpen === isOpen) return;
     if (!nextOpen) {
       setSelectedCardId(null);
-      setIsModuleZoomed(false);
     }
 
     const stageEl = stageRef.current;
@@ -230,7 +220,6 @@ export function MesaGoSplitCard({
       if (event.key !== "Escape") return;
       if (selectedCardId !== null) {
         setSelectedCardId(null);
-        setIsModuleZoomed(false);
         return;
       }
       toggleOpen(false);
@@ -252,12 +241,6 @@ export function MesaGoSplitCard({
       (selectedIndex + delta + MESAGO_CARDS.length) % MESAGO_CARDS.length;
     const nextCard = MESAGO_CARDS[nextIdx] ?? DEFAULT_MESAGO_CARD;
     setSelectedCardId(nextCard.id);
-    setIsModuleZoomed(nextCard.id !== "painel");
-  };
-
-  const openModal = (card: MesaGoCardItem) => {
-    setSelectedCardId(card.id);
-    setIsModuleZoomed(false);
   };
 
   return (
@@ -273,7 +256,7 @@ export function MesaGoSplitCard({
               MesaGo
             </span>
             <span className="text-[#52525B]">
-              {isOpen ? "4 cards do sistema" : "Toque para dividir os cards"}
+              {isOpen ? "4 telas reais do sistema" : "Toque para dividir os cards"}
             </span>
           </div>
 
@@ -301,9 +284,7 @@ export function MesaGoSplitCard({
           ref={stageRef}
           className={
             isOpen
-              ? `relative grid grid-cols-1 gap-4 pt-1 pb-1 sm:grid-cols-2 sm:gap-5 ${
-                  compact ? "" : "lg:grid-cols-4"
-                }`
+              ? "relative grid grid-cols-1 gap-4 pt-1 pb-1 sm:grid-cols-2 sm:gap-5"
               : "relative mx-auto flex min-h-[265px] w-full items-center justify-center py-4 sm:min-h-[295px]"
           }
         >
@@ -319,8 +300,8 @@ export function MesaGoSplitCard({
                 className={
                   isOpen
                     ? "relative w-full"
-                    : `absolute w-[min(100%,300px)] ${
-                        compact ? "sm:w-[340px]" : "sm:w-[390px]"
+                    : `absolute w-[min(100%,320px)] ${
+                        compact ? "sm:w-[370px]" : "sm:w-[440px]"
                       } ${isStackedPeek ? "pointer-events-none" : ""}`
                 }
               >
@@ -331,7 +312,7 @@ export function MesaGoSplitCard({
                       toggleOpen(true);
                       return;
                     }
-                    openModal(card);
+                    setSelectedCardId(card.id);
                   }}
                   tabIndex={isStackedPeek ? -1 : 0}
                   aria-hidden={isStackedPeek || undefined}
@@ -344,19 +325,14 @@ export function MesaGoSplitCard({
                   data-float-variant={card.floatVariant}
                   className="mesago-floating-card group flex w-full cursor-pointer flex-col overflow-hidden rounded-2xl border border-[#111114]/[0.12] bg-white text-left"
                 >
-                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#111114]/[0.08] bg-[#12151C]">
+                  <div className="relative aspect-[21/10] w-full overflow-hidden border-b border-[#111114]/[0.08] bg-[#F1F5F9]">
                     <Image
                       src={card.imageSrc}
-                      alt={`MesaGo: ${card.label}`}
+                      alt={`Tela do MesaGo: ${card.label}`}
                       fill
                       priority={priority && index === 0}
-                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 340px"
-                      className="object-cover"
-                      style={{
-                        objectPosition: card.imagePosition,
-                        transform: `scale(${card.imageScale})`,
-                        transformOrigin: card.imagePosition,
-                      }}
+                      sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 540px"
+                      className="object-cover object-left-top"
                     />
 
                     <span className="font-technical absolute top-2.5 left-2.5 rounded-full border border-white/15 bg-[#111114]/75 px-2.5 py-0.5 text-[10.5px] font-medium text-[#F4F4F1] backdrop-blur-sm">
@@ -394,7 +370,7 @@ export function MesaGoSplitCard({
                           {card.subtitle}
                         </span>
                         <span className="font-technical shrink-0 text-[11px] font-medium text-[#274060]">
-                          4 módulos
+                          4 telas
                         </span>
                       </div>
                     )}
@@ -413,15 +389,12 @@ export function MesaGoSplitCard({
             role="dialog"
             aria-modal="true"
             aria-labelledby="mesago-modal-title"
-            onClick={() => {
-              setSelectedCardId(null);
-              setIsModuleZoomed(false);
-            }}
+            onClick={() => setSelectedCardId(null)}
             className="fixed inset-0 z-50 flex items-center justify-center bg-[#111114]/55 p-4 backdrop-blur-sm sm:p-6"
           >
             <div
               onClick={(event) => event.stopPropagation()}
-              className="panel-swap-enter relative w-full max-w-3xl overflow-hidden rounded-2xl border border-[#111114]/15 bg-[#F4F4F1] shadow-2xl"
+              className="panel-swap-enter relative w-full max-w-4xl overflow-hidden rounded-2xl border border-[#111114]/15 bg-[#F4F4F1] shadow-2xl"
             >
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#111114]/[0.1] bg-white px-4 py-3.5 sm:px-6">
                 <div className="min-w-0 space-y-0.5">
@@ -437,16 +410,6 @@ export function MesaGoSplitCard({
                 </div>
 
                 <div className="flex items-center gap-1.5 shrink-0">
-                  {selectedCard.id !== "painel" && (
-                    <button
-                      type="button"
-                      onClick={() => setIsModuleZoomed((prev) => !prev)}
-                      className="pressable rounded-full border border-[#111114]/15 bg-[#F4F4F1] px-3 py-1.5 text-[12px] font-medium text-[#111114] hover:border-[#274060]/40 hover:text-[#274060]"
-                    >
-                      {isModuleZoomed ? "Tela completa" : "Foco no módulo"}
-                    </button>
-                  )}
-
                   <button
                     type="button"
                     onClick={() => navigateModal(-1)}
@@ -465,10 +428,7 @@ export function MesaGoSplitCard({
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      setSelectedCardId(null);
-                      setIsModuleZoomed(false);
-                    }}
+                    onClick={() => setSelectedCardId(null)}
                     aria-label="Fechar detalhes do card"
                     className="pressable inline-flex h-8 items-center gap-1 rounded-full bg-[#111114] px-3 text-[12px] font-medium text-[#F4F4F1]"
                   >
@@ -478,24 +438,13 @@ export function MesaGoSplitCard({
                 </div>
               </div>
 
-              <div className="relative aspect-[16/8] w-full overflow-hidden bg-[#111114]">
+              <div className="relative aspect-[21/10] w-full overflow-hidden bg-[#F1F5F9]">
                 <Image
                   src={selectedCard.imageSrc}
-                  alt={`Visualização completa: ${selectedCard.label}`}
+                  alt={`Tela completa do MesaGo: ${selectedCard.label}`}
                   fill
-                  sizes="(max-width: 1024px) 100vw, 768px"
-                  className="object-cover transition-transform duration-300"
-                  style={{
-                    objectPosition: isModuleZoomed
-                      ? selectedCard.imagePosition
-                      : "50% 50%",
-                    transform: isModuleZoomed
-                      ? `scale(${selectedCard.imageScale})`
-                      : "scale(1)",
-                    transformOrigin: isModuleZoomed
-                      ? selectedCard.imagePosition
-                      : "50% 50%",
-                  }}
+                  sizes="(max-width: 1024px) 96vw, 896px"
+                  className="object-contain"
                 />
               </div>
 
